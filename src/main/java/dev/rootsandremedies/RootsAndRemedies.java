@@ -1,0 +1,28 @@
+package dev.rootsandremedies;
+
+import dev.rootsandremedies.event.VenomProtectionEvents;
+import dev.rootsandremedies.event.AnimalTreatmentEvents;
+import dev.rootsandremedies.event.CreatureAvoidanceEvents;
+import dev.rootsandremedies.registry.ModCreativeTabs;
+import dev.rootsandremedies.registry.ModDataComponents;
+import dev.rootsandremedies.registry.ModMobEffects;
+import dev.rootsandremedies.registry.ModItems;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+
+@Mod(RootsAndRemedies.MOD_ID)
+public final class RootsAndRemedies {
+    public static final String MOD_ID = "rootsandremedies";
+
+    public RootsAndRemedies(IEventBus modEventBus) {
+        ModDataComponents.register(modEventBus);
+        ModMobEffects.register(modEventBus);
+        ModItems.register(modEventBus);
+        ModCreativeTabs.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(VenomProtectionEvents::onEffectApplicable);
+        NeoForge.EVENT_BUS.addListener(AnimalTreatmentEvents::onEntityInteract);
+        NeoForge.EVENT_BUS.addListener(CreatureAvoidanceEvents::onEntityJoin);
+        NeoForge.EVENT_BUS.addListener(CreatureAvoidanceEvents::onLivingDamage);
+    }
+}

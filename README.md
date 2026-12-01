@@ -1,0 +1,83 @@
+# Roots & Remedies
+
+> A little knowledge goes a long way.
+
+Roots & Remedies is a Vanilla+ NeoForge mod for Minecraft 1.21.1. It will add grounded medicinal treatments, environmental protection, creature repellents, and animal care using existing vanilla ingredients.
+
+This repository is currently at development version `0.0.12`. All fifteen approved base preparations are implemented: Hoglin Repellent, Silverfish Repellent, Feline Musk, Wolf Musk, Creeper Musk, Carrion Balm, Recovery Feed, Movement Salve, Ember Salve, Frost Salve, Shepherd's Salve, Herbal Antidote, Cure-all, Medicinal Wrap, and Wound Dressing.
+
+## Preparation architecture
+
+`PreparationItem` owns the shared hold-to-apply lifecycle and performs completion-time server validation. Multi-dose containers and stackable single-use items specialize only the successful consumption step, ensuring interrupted or rejected applications leave inventory state unchanged. Single-use items return a replacement stack after successful Survival use so hand-slot synchronization follows the same safe replacement path used by the corrected multi-dose framework.
+
+Environmental salves share a one-second brush application, persistent-remedy replacement, stack-to-16 consumption, and glass-bottle return. `ContainerReturnHelper` now provides the same last-item replacement, larger-stack insertion, full-inventory drop, and Creative preservation rules to timed single-use and entity-targeted preparations.
+
+`EntityTargetedPreparationItem` provides the separate instant-use foundation for animal treatments. A narrowly scoped NeoForge entity-interaction listener runs before an entity's own interaction method, allowing a valid treatment to preempt unrelated actions such as toggling an owned wolf's sitting state. Invalid treatments do not cancel the event, so ordinary vanilla interactions continue. Validation, healing, consumption, and bottle return are server-authoritative; the shared container helper replaces the last held salve, inserts a bottle after consuming from a larger stack, or drops the bottle when the inventory is full.
+
+Shepherd's Salve heals eligible injured entities in the data-driven `rootsandremedies:healable_animals` entity-type tag by 50% of their actual maximum health, capped at maximum health. It is single-use, stacks to 16, returns one glass bottle after successful Survival treatment, and neither consumes nor returns a bottle in Creative mode.
+
+Recovery Feed reuses that entity-targeted path and animal tag, but filters active effects by Minecraft's registered `HARMFUL` category. It copies the effect holders before removal to avoid concurrent modification, calls the standard cancellable removal path for compatibility, and consumes one feed without returning a container only when at least one harmful effect was actually removed. Beneficial and neutral effects remain active.
+
+Medicinal Wrap and Wound Dressing share one hidden `healing_treatment` mob effect. The effect's amplifier selects either the six-pulse, 40-tick wrap schedule or the four-pulse, 200-tick dressing schedule. A player cannot begin either treatment while this effect is active, so repeated or mixed applications cannot create additive healing schedules. The effect uses no particles or HUD icon and remains independent of the future persistent-remedy slot.
+
+Both healing preparations use Minecraft's built-in brush animation to provide continuous visual feedback while the use button must remain held. The established application durations and subtle completion sound remain unchanged.
+
+Persistent protective remedies use ordinary custom mob effects and are grouped by the `rootsandremedies:persistent_protective_remedies` mob-effect tag. `PersistentRemedyManager` removes a different tagged remedy before applying a new one; applying the same effect refreshes its duration at amplifier zero. Vanilla effects and the independent healing-treatment effect are left untouched. Vanilla effect serialization, expiry, death cleanup, and milk cures provide the lifecycle without custom networking or entity scans.
+
+Carrion Balm is a three-dose persistent protective remedy. While active, eligible undead using vanilla ranged target conditions can initially detect the protected player only within 40% of their ordinary visibility-adjusted range. Eligibility is controlled by `rootsandremedies:carrion_balm_affected`; existing targets and retaliation continue normally, and unprotected players are unaffected.
+
+Creeper Musk is a three-dose persistent protective remedy that doubles the configured fuse of a creeper naturally beginning to swell against the protected player. The server locks that decision for one fuse sequence and synchronizes it through vanilla entity data, so target changes or effect expiry cannot repeatedly reset or abruptly shorten the fuse and client swelling uses the same duration. A fully cancelled fuse reevaluates its current target when it begins again; fresh manual ignition retains the ordinary fuse.
+
+Feline Musk and Wolf Musk are three-dose persistent protective remedies that add ordinary vanilla avoidance goals. Feline Musk makes creepers, including charged creepers, avoid protected players within six blocks; Wolf Musk does the same for tagged skeleton-type mobs. A successful direct or player-attributable projectile hit suspends only that creature's avoidance of only that attacker for 300 ticks. Native cat, ocelot, and wolf avoidance remains registered, and no custom networking or global entity scan is used.
+
+Hoglin Repellent integrates with the existing Brain `AVOID_TARGET` activity instead of attaching a goal to a Brain-driven mob. Visible protected players within seven blocks become an owner-tracked avoidance memory for adult and baby hoglins. Native warped-fungus memory and group behavior remain intact, while the shared per-creature retaliation exception permits ordinary combat against an attacker for 300 ticks.
+
+Silverfish Repellent filters only ranged initial player-acquisition checks performed by silverfish. Existing targets, range-less retaliation, ally alerting, spawning, infested-block behavior, and endermites are outside that filter.
+
+Movement Salve modifies only the vanilla paths responsible for approved obstacles. Two narrow mixins adjust cobweb and sweet-berry stuck multipliers, honey's block speed factor, and slime's walking damping for protected players. Soul sand, water, Slowness, powder snow, berry damage, slime bouncing, honey sliding, and all unprotected entities retain vanilla behavior. Vanilla mud has no movement penalty in 1.21.1 and is therefore left unchanged.
+
+Ember Salve modifies Minecraft's built-in `generic.burning_time` attribute, reducing new or renewed ignition durations to 25% without repeatedly scaling the live fire timer. Frost Salve clears frozen ticks when applied and holds that counter at zero while active; it does not alter powder-snow collision, sinking, or movement.
+
+Herbal Antidote intercepts `MobEffectEvent.Applicable`, which NeoForge fires with the source entity passed to `LivingEntity.addEffect`. Vanilla bees and cave spiders pass themselves as the Poison source, so the event rejects Poison only when the target has Herbal Antidote and the source is a `Bee` or `CaveSpider`. Direct attack damage is never canceled. Potions, arrows, food, commands, witches, and unrelated sources do not match this source check. No mixin or last-attacker inference is used, and Poison already active before drinking is preserved.
+
+Medicinal Wrap deducts its three-point reserve cost from saturation first. Vanilla hunger is integer-valued, so if fractional saturation leaves a fractional remainder, the hunger portion is rounded up to the next whole point to avoid undercharging. Ordinary integral saturation and hunger states are charged exactly three combined reserve points.
+
+## Development environment
+
+- Minecraft: 1.21.1
+- NeoForge: 21.1.267
+- Java toolchain: 21
+- Gradle wrapper: 9.2.1
+- ModDevGradle: 2.0.148
+
+The Gradle build can provision a local Java 21 toolchain through the Foojay resolver when Java 21 is not already installed.
+
+## Common commands
+
+On Windows, run these from this directory:
+
+```powershell
+.\gradlew.bat build
+.\gradlew.bat runClient
+.\gradlew.bat runServer
+```
+
+The dedicated-server run uses `--nogui`. The first run may download Minecraft, NeoForge, mappings, assets, and a Java 21 toolchain.
+
+Gradle itself must be launched with a supported JVM. Java 21 is recommended. If the machine's default `java` is Java 26, set `JAVA_HOME` to a Java 21 installation before running the wrapper. A Java 17 bootstrap JVM also works because Gradle selects the configured Java 21 toolchain for compilation and Minecraft execution.
+
+If this checkout remains under OneDrive and Java reports `AccessDeniedException` while closing dependency JARs, place the Gradle user home outside OneDrive for the command, for example:
+
+```powershell
+$env:GRADLE_USER_HOME = "$env:LOCALAPPDATA\Temp\roots-remedies-gradle-home"
+.\gradlew.bat build
+```
+
+## Documentation
+
+- `DESIGN_SPEC.md` is the authoritative gameplay specification.
+- `ROADMAP.md` records milestone status, investigations, known issues, and tests.
+- `AGENTS.md` contains permanent repository instructions for future Codex sessions.
+- `TEMPORARY_ASSETS.md` records asset provenance and any temporary development artwork.
+
+All final item textures and branding assets remain owner-supplied. Publication to CurseForge or any other platform requires explicit authorization.

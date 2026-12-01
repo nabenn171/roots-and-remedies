@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "rootsandremedies:item/hoglin_repellent" },
+  "overrides": [
+    { "predicate": { "rootsandremedies:remaining_doses": 0.5 }, "model": "rootsandremedies:item/hoglin_repellent_2" },
+    { "predicate": { "rootsandremedies:remaining_doses": 1.0 }, "model": "rootsandremedies:item/hoglin_repellent_1" }
+  ]
+}

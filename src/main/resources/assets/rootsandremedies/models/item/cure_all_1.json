@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rootsandremedies:item/cure_all_1"
+  }
+}

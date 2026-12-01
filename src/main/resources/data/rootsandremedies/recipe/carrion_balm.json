@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:rotten_flesh" },
+    { "item": "minecraft:leather" },
+    { "item": "minecraft:amethyst_shard" },
+    { "item": "minecraft:honeycomb" },
+    { "item": "minecraft:glass_bottle" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rootsandremedies:carrion_balm"
+  }
+}

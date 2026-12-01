@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:slime_ball" },
+    { "item": "minecraft:honeycomb" },
+    { "item": "minecraft:kelp" },
+    { "item": "minecraft:glass_bottle" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rootsandremedies:movement_salve"
+  }
+}

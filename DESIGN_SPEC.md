@@ -1,0 +1,346 @@
+# Roots & Remedies — Authoritative Gameplay Specification
+
+> A little knowledge goes a long way.
+
+This document is the authoritative gameplay specification for Roots & Remedies. Approved mechanics, recipes, durations, and balancing values must not be changed silently.
+
+## Project identity and philosophy
+
+- Display name: Roots & Remedies
+- Mod ID: `rootsandremedies`
+- Minecraft: 1.21.1
+- Loader: NeoForge 21.1.x
+- Java: 21
+- Initial development version: 0.0.1
+- Target public release: 1.0.0
+- Distribution target: CurseForge
+- Art direction: vanilla Minecraft, 16×16 pixel art
+- Required external dependencies: none beyond NeoForge
+- JEI compatibility: required, but optional at runtime
+
+Roots & Remedies introduces practical survival preparations using existing vanilla Minecraft ingredients. Remedies provide adaptability and resourcefulness; potions provide cumulative magical power.
+
+The mod rewards collecting overlooked vanilla resources, exploring different environments, preparing for expeditions, and understanding existing Minecraft mechanics. It must maintain a grounded Vanilla+ experience, make most preparations accessible before the Nether, preserve the relevance of brewing, armor, and enchantments, avoid unnecessary complexity and power creep, use existing systems where practical, support single-player and multiplayer, and favor maintainability and compatibility.
+
+### Outside the initial release scope
+
+- New blocks or crafting workstations.
+- New mobs.
+- New plants, ores, biomes, or world generation.
+- Equipment treatments.
+- Skill trees or research systems.
+- Custom guidebooks.
+- Custom HUD elements.
+- Custom keybinds.
+- Toxicity systems.
+- Global remedy cooldowns.
+- Mandatory external mod dependencies.
+
+## Initial content roster
+
+All recipes are shapeless crafting-table recipes. Unless stated otherwise, each listed ingredient is required in a quantity of one.
+
+| Item | Ingredients | Crafting yield | Consumption |
+|---|---|---:|---|
+| Herbal Antidote | Spider eye, dandelion, charcoal, glass bottle | 1 | 3 doses |
+| Medicinal Wrap | Paper, oxeye daisy, honey bottle | 2 | Stackable to 16 |
+| Wound Dressing | Paper, azure bluet, string | 2 | Stackable to 16 |
+| Cure-all | Milk bucket, honey bottle, oxeye daisy, gold nugget | 1 | 3 doses |
+| Movement Salve | Slimeball, honeycomb, kelp, glass bottle | 1 | Stackable to 16 |
+| Ember Salve | Charcoal, poppy, honeycomb, glass bottle | 1 | Stackable to 16 |
+| Frost Salve | Rabbit hide, blue orchid, honeycomb, glass bottle | 1 | Stackable to 16 |
+| Carrion Balm | Rotten flesh, leather, amethyst shard, honeycomb, glass bottle | 1 | 3 doses |
+| Creeper Musk | Gunpowder, brown mushroom, ink sac, glass bottle | 1 | 3 doses |
+| Feline Musk | Cod, phantom membrane, fern, glass bottle | 1 | 3 doses |
+| Wolf Musk | Bone, rabbit hide, fern, sweet berries, glass bottle | 1 | 3 doses |
+| Hoglin Repellent | Warped fungus, crimson roots, honeycomb, glass bottle | 1 | 3 doses |
+| Silverfish Repellent | Charcoal, ink sac, red mushroom, glass bottle | 1 | 3 doses |
+| Shepherd's Salve | Oxeye daisy, wheat, honeycomb, glass bottle | 1 | Stackable to 16 |
+| Recovery Feed | Wheat, milk bucket, allium | 2 | Stackable to 16 |
+
+## Preparation specifications
+
+### Herbal Antidote
+
+- Duration: 120 seconds.
+- Drinking time: 1.6 seconds.
+- Completely prevents new Poison effects directly inflicted by bees and spiders, including cave spiders.
+- Does not prevent direct attack damage.
+- Does not remove existing Poison.
+- Does not prevent Poison from witches, potions, food, or unrelated sources.
+- Persistent exclusive remedy.
+
+### Medicinal Wrap
+
+- Application time: 1 second.
+- Restores 6 health points (3 hearts) over 2 seconds.
+- Consumes 3 food-reserve points, deducting saturation first and then hunger if necessary.
+- If combined food reserves are insufficient, application fails without consuming the item.
+- Requires missing health.
+- Healing cannot amplify itself through repeated applications.
+- Does not replace persistent protective remedies.
+
+### Wound Dressing
+
+- Application time: 2 seconds as the current working default.
+- Restores 4 health points (2 hearts) over 10 seconds.
+- Has no additional metabolic cost.
+- Requires missing health.
+- Healing cannot amplify itself through repeated applications.
+- Does not replace persistent protective remedies.
+- Exact healing tick intervals may be selected during implementation, provided total healing and duration remain correct.
+
+### Cure-all
+
+- Drinking time: 1.6 seconds.
+- Removes all active effects that vanilla milk would normally remove, including beneficial effects.
+- Restores 2 health points (1 heart) after cleansing.
+- Uses vanilla milk-cleansing semantics rather than indiscriminately removing effects milk cannot cure.
+- Immediate treatment.
+- Can be used at full health when there is an applicable cleansing benefit.
+
+### Movement Salve
+
+- Single-use preparation, stackable to 16.
+- Duration: 180 seconds.
+- Application time: 1 second.
+- Reduces eligible block-based movement penalties by 75%.
+- Eligible blocks include cobwebs, honey blocks, slime blocks, mud where applicable, and sweet berry bushes.
+- Does not modify soul sand or soul soil behavior and preserves Soul Speed.
+- Does not affect Slowness effects, powder snow, or water currents.
+- Preserves unrelated block behavior, including slime bouncing, berry bush damage, and honey sliding where technically possible.
+- Modifies the actual slowdown penalty rather than applying a generic movement-speed boost.
+- Vanilla mud has no movement slowdown in Minecraft 1.21.1, so no artificial mud penalty or benefit is added.
+- Persistent exclusive remedy.
+
+### Ember Salve
+
+- Single-use preparation, stackable to 16.
+- Duration: 180 seconds.
+- Application time: 1 second.
+- Reduces residual burning duration by 75%.
+- Does not grant fire immunity.
+- Does not prevent direct fire, lava, or magma-block damage.
+- Must not repeatedly multiply remaining fire ticks each game tick.
+- Preserves the usefulness of Fire Resistance potions.
+- Persistent exclusive remedy.
+
+### Frost Salve
+
+- Single-use preparation, stackable to 16.
+- Duration: 300 seconds.
+- Application time: 1 second.
+- Clears existing freezing upon application.
+- Prevents new freezing accumulation and freezing damage while active.
+- Does not prevent sinking into powder snow.
+- Preserves the usefulness of leather boots.
+- Persistent exclusive remedy.
+
+### Carrion Balm
+
+- Multi-dose preparation with 3 doses.
+- Duration: 120 seconds.
+- Application time: 1 second.
+- Uses the brush animation while applying.
+- Reduces eligible undead detection range by 60%.
+- Eligible entities: zombies, husks, drowned, zombie villagers, skeletons, strays, bogged, and wither skeletons, controlled by the `rootsandremedies:carrion_balm_affected` entity-type tag.
+- Excludes the Wither, phantoms, and zombified piglins.
+- Does not cause already-engaged enemies to immediately abandon their target.
+- Attacking an affected mob permits normal retaliation.
+- Applies per protected player; it does not reduce global follow-range attributes or affect detection of untreated players.
+- Persistent exclusive remedy.
+
+### Creeper Musk
+
+- Multi-dose preparation with 3 doses.
+- Duration: 120 seconds.
+- Application time: 1 second.
+- Uses the brush animation while applying.
+- Doubles the creeper's configured fuse duration when a natural swell sequence begins against the protected player; the vanilla 30-tick fuse becomes 60 ticks.
+- Does not alter explosion damage, explosion radius, or charged-creeper properties.
+- Preserves ordinary behavior when interacting with untreated players.
+- Fresh manual ignition, including flint and steel, retains the configured ordinary fuse duration.
+- The natural-fuse policy is locked when swelling begins and remains fixed until explosion or full cancellation. Target changes and effect removal do not alter a fuse already in progress; a later fuse reevaluates the current target and protection.
+- Uses the creeper's single shared fuse in multiplayer and does not create per-player explosion timers.
+- Persistent exclusive remedy.
+
+### Feline Musk
+
+- Multi-dose preparation with 3 doses.
+- Duration: 120 seconds.
+- Application time: 1 second.
+- Uses the brush animation while applying.
+- Causes creepers, including charged creepers, to avoid the treated player similarly to their natural avoidance of cats.
+- Avoidance radius: 6 blocks.
+- Attacking an affected creeper temporarily suspends avoidance of the attacking player for 15 seconds.
+- The retaliation exception is per creature and per player, refreshes on another successful hit, and includes player-attributable projectiles.
+- Does not clear a target or force retaliation; vanilla targeting, swelling, manual ignition, and native cat/ocelot avoidance remain intact.
+- Preserves avoidance of other protected players.
+- Persistent exclusive remedy.
+
+### Wolf Musk
+
+- Multi-dose preparation with 3 doses.
+- Duration: 120 seconds.
+- Application time: 1 second.
+- Uses the brush animation while applying.
+- Causes eligible skeleton-type mobs to avoid the treated player similarly to natural wolf avoidance.
+- Eligible entities are controlled by the `rootsandremedies:wolf_musk_affected` entity-type tag; defaults are skeletons, strays, bogged, and wither skeletons.
+- Avoidance radius: 6 blocks.
+- Attacking an affected mob temporarily suspends avoidance of the attacking player for 15 seconds.
+- The retaliation exception is per creature and per player, refreshes on another successful hit, and includes player-attributable projectiles.
+- Does not clear a target or force retaliation; vanilla ranged/melee combat and native wolf avoidance remain intact.
+- Preserves avoidance of other protected players.
+- Persistent exclusive remedy.
+
+### Hoglin Repellent
+
+- Multi-dose preparation with 3 doses.
+- Duration: 120 seconds.
+- Application time: 1 second.
+- Uses the brush animation while applying.
+- Causes hoglins to avoid the treated player in a manner inspired by warped-fungus avoidance.
+- Includes adult and baby hoglins.
+- Avoidance radius: 7 blocks.
+- Attacking an affected hoglin temporarily suspends avoidance of the attacking player for 15 seconds.
+- The retaliation exception is per hoglin and per player, refreshes on another successful hit, and includes player-attributable projectiles.
+- Uses the hoglin's existing Brain avoidance activity and preserves native warped-fungus memory, group behavior, movement, breeding, and zombification.
+- Excludes zoglins, piglins, and piglin brutes.
+- Persistent exclusive remedy.
+
+### Silverfish Repellent
+
+- Multi-dose preparation with 3 doses.
+- Duration: 120 seconds.
+- Application time: 1 second.
+- Uses the brush animation while applying.
+- Prevents silverfish from initiating combat against the treated player.
+- Does not interrupt an existing target or suppress range-less retaliation and native ally alerts.
+- Does not prevent emergence from infested blocks or summoning other silverfish.
+- Attacking a silverfish permits normal retaliation.
+- Does not alter spawning, block merging, movement, damage, or incoming damage.
+- Does not affect endermites.
+- Persistent exclusive remedy.
+
+### Shepherd's Salve
+
+- Single-use preparation, stackable to 16.
+- Applied directly to an eligible animal by right-click.
+- Instant application.
+- Restores 50% of the animal's maximum health, capped at maximum health.
+- Cannot be consumed on a healthy animal.
+- A successful Survival application consumes one salve and returns one vanilla glass bottle.
+- Creative applications consume no salve and return no bottle.
+- Does not trigger breeding, taming, or accelerated growth.
+- Players may treat other players' companions.
+
+### Recovery Feed
+
+- Single-use preparation, stackable to 16.
+- Applied directly to an eligible animal by right-click.
+- Instant application.
+- Removes all removable effects in Minecraft's registered harmful category while preserving beneficial and neutral effects.
+- Cannot be consumed on an animal without an applicable harmful effect.
+- A successful Survival application consumes one feed and returns no container.
+- Creative applications consume no feed and return no container.
+- Does not restore health, modify player hunger, or create a persistent effect.
+- Does not trigger breeding, taming, or accelerated growth.
+- Players may treat other players' companions.
+
+## Animal eligibility
+
+Use data-driven entity tags for supported animals. Initial eligible entities are wolves, cats, parrots, horses, donkeys, mules, llamas, trader llamas, camels, cows, sheep, pigs, chickens, rabbits, foxes, goats, and axolotls. Exclude hostile mobs, villagers, and players.
+
+## Universal multi-dose system
+
+Eight preparations use a shared three-dose container system.
+
+- Maximum stack size: 1.
+- Newly crafted containers have three doses.
+- Successful applications consume one dose.
+- The final application returns an empty vanilla glass bottle.
+- Interrupted or invalid applications do not consume doses.
+- Remaining doses use a custom item data component and persist through saving, loading, dropping, and transferring.
+- Three distinct visual fill levels are required.
+- Do not show a durability bar.
+- Show remaining doses in item tooltips.
+- Do not support refilling or combining partially used containers.
+- Do not add a HUD.
+- Creative-mode behavior follows familiar vanilla consumption conventions.
+- Use client-side model predicates compatible with Minecraft 1.21.1 for fill-level selection.
+
+## Environmental salve consumption
+
+Movement Salve, Ember Salve, and Frost Salve are single-use preparations that stack to 16. A successful completed Survival application consumes exactly one salve and returns one vanilla glass bottle. The last salve in a held stack is replaced by the bottle; use from a larger stack inserts the bottle into inventory or drops it when inventory is full. Creative applications consume no salve and generate no bottle. Interrupted applications consume nothing.
+
+## Universal effect management
+
+- Only one persistent Roots & Remedies protection or repellent effect may be active per entity.
+- Applying a different persistent remedy replaces the previous one.
+- Reapplying the same persistent remedy refreshes duration rather than adding duration cumulatively.
+- Vanilla potion effects coexist normally with remedies.
+- Switching remedies does not remove unrelated modded effects.
+- Immediate healing, animal treatments, and healing-over-time treatments do not occupy the persistent remedy slot.
+- Repeated healing treatments must not multiply healing rates.
+- Milk and Cure-all remove applicable remedy effects.
+- There are no global cooldowns or toxicity systems.
+- Prefer custom mob effects for persistent remedies so duration tracking and status presentation integrate with vanilla.
+
+## Universal application rules
+
+- Self-applied preparations require holding right-click until application completes.
+- Herbal Antidote and Cure-all use vanilla drinking animations.
+- Salves, balms, musk, wraps, and dressings use suitable existing vanilla item-use animations.
+- Animal treatments use direct right-click interactions.
+- Both main hand and offhand are supported.
+- Medicinal preparations remain usable at full hunger.
+- Interrupted or invalid applications consume no resources.
+- Healing cannot be wasted on fully healed targets unless another applicable benefit exists.
+- Successful applications use appropriate subtle sounds and particles.
+- No custom keybinds or menus.
+
+## Crafting and discovery
+
+- Use the vanilla crafting table only.
+- All recipes are shapeless.
+- Recipes unlock when a relevant ingredient is acquired.
+- Support the vanilla recipe book.
+- All recipes must appear correctly in JEI, while JEI remains optional at runtime.
+- Milk buckets and honey bottles return their appropriate empty crafting containers without duplication or loss.
+
+## Tooltip standards
+
+Each preparation communicates its display name, a clear effect description, duration where applicable, remaining doses where applicable, important limitations or trade-offs, and direct-application instructions for animal treatments. Use localization entries rather than hardcoded English wherever practical.
+
+## Asset conventions
+
+All final item textures are supplied by the project owner. Do not generate final artwork or overwrite owner-supplied artwork without authorization.
+
+Multi-dose texture names:
+
+- `item_name.png` — full container, three doses.
+- `item_name_2.png` — two doses remaining.
+- `item_name_1.png` — one dose remaining.
+
+Single-use texture names use `item_name.png`.
+
+Planned assets comprise 24 multi-dose item textures, 7 single-use item textures, 31 total item textures, additional persistent-effect icons, potential healing-effect icons, and later project branding assets.
+
+## Planned technical architecture
+
+- Shared preparation-item functionality.
+- Shared server-authoritative entity-targeted preparation functionality.
+- Custom item data component for doses.
+- Custom mob effects for persistent remedies.
+- Shared persistent-effect replacement logic.
+- Data-driven entity and block tags.
+- Limited server-side balancing configuration.
+- Standard shapeless crafting recipes.
+- Vanilla-compatible client model predicates.
+- Server-authoritative gameplay with client-only code isolated from dedicated-server code.
+- Vanilla and NeoForge APIs preferred over mixins; any mixin must be narrowly scoped and justified first.
+- Movement Salve uses narrow mixins at `Entity.makeStuckInBlock`, `Entity.getBlockSpeedFactor`, and `SlimeBlock.stepOn` because NeoForge exposes no per-entity hooks for those three unrelated vanilla slowdown paths. Each intervention requires the Movement Salve effect and an approved block.
+
+## Mandatory implementation investigations
+
+Before the relevant features are implemented, investigate source attribution for bee- and spider-inflicted Poison, vanilla block slowdown mechanisms, correct residual-burning reduction, player-specific undead detection, multiplayer creeper fuse behavior, conditional creature avoidance AI, hoglin brain-based avoidance, milk and honey crafting remainders, and JEI representation of partially consumed items.

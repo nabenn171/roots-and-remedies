@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rootsandremedies:item/herbal_antidote"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "rootsandremedies:remaining_doses": 0.5
+      },
+      "model": "rootsandremedies:item/herbal_antidote_2"
+    },
+    {
+      "predicate": {
+        "rootsandremedies:remaining_doses": 1.0
+      },
+      "model": "rootsandremedies:item/herbal_antidote_1"
+    }
+  ]
+}

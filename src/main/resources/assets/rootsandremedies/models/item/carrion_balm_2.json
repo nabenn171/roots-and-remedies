@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rootsandremedies:item/carrion_balm_2"
+  }
+}

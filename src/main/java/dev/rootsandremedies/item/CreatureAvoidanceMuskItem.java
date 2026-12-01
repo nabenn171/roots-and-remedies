@@ -1,0 +1,60 @@
+package dev.rootsandremedies.item;
+
+import dev.rootsandremedies.effect.PersistentRemedyManager;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
+
+/** Shared three-dose application behavior for creature musks and repellents. */
+public final class CreatureAvoidanceMuskItem extends MultiDosePreparationItem {
+    public static final int APPLICATION_DURATION_TICKS = 20;
+    public static final int EFFECT_DURATION_TICKS = 2_400;
+
+    private final Holder<MobEffect> effect;
+    private final String tooltipPrefix;
+
+    public CreatureAvoidanceMuskItem(
+            Properties properties,
+            Holder<MobEffect> effect,
+            String tooltipPrefix
+    ) {
+        super(properties, APPLICATION_DURATION_TICKS, UseAnim.BRUSH);
+        this.effect = effect;
+        this.tooltipPrefix = tooltipPrefix;
+    }
+
+    @Override
+    protected boolean canApply(Player player) {
+        return true;
+    }
+
+    @Override
+    protected boolean applyTreatment(Player player) {
+        PersistentRemedyManager.apply(player, this.effect, EFFECT_DURATION_TICKS);
+        player.level().playSound(
+                null,
+                player.getX(),
+                player.getY(),
+                player.getZ(),
+                SoundEvents.HONEY_BLOCK_PLACE,
+                SoundSource.PLAYERS,
+                0.5F,
+                0.8F
+        );
+        return true;
+    }
+
+    @Override
+    protected void appendDescriptionTooltip(ItemStack stack, List<Component> tooltip) {
+        tooltip.add(Component.translatable(this.tooltipPrefix + ".protection").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable(this.tooltipPrefix + ".retaliation").withStyle(ChatFormatting.YELLOW));
+        tooltip.add(Component.translatable(this.tooltipPrefix + ".duration").withStyle(ChatFormatting.GRAY));
+    }
+}

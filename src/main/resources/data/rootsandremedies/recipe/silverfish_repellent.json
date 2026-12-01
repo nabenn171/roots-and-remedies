@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:charcoal" },
+    { "item": "minecraft:ink_sac" },
+    { "item": "minecraft:red_mushroom" },
+    { "item": "minecraft:glass_bottle" }
+  ],
+  "result": { "count": 1, "id": "rootsandremedies:silverfish_repellent" }
+}

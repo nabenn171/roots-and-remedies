@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "rootsandremedies:herbal_antidote",
+    "rootsandremedies:movement_salve",
+    "rootsandremedies:ember_salve",
+    "rootsandremedies:frost_salve",
+    "rootsandremedies:carrion_balm",
+    "rootsandremedies:creeper_musk",
+    "rootsandremedies:feline_musk",
+    "rootsandremedies:wolf_musk",
+    "rootsandremedies:hoglin_repellent",
+    "rootsandremedies:silverfish_repellent"
+  ]
+}

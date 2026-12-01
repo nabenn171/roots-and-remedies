@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rootsandremedies:item/herbal_antidote_1"
+  }
+}

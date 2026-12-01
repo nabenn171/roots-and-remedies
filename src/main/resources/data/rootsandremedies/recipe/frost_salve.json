@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:rabbit_hide" },
+    { "item": "minecraft:blue_orchid" },
+    { "item": "minecraft:honeycomb" },
+    { "item": "minecraft:glass_bottle" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rootsandremedies:frost_salve"
+  }
+}
