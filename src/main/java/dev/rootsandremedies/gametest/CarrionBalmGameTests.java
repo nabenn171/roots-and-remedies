@@ -53,7 +53,7 @@ public final class CarrionBalmGameTests {
         helper.assertTrue(player.hasEffect(ModMobEffects.CARRION_BALM), "First use must apply Carrion Balm");
         helper.assertTrue(
                 player.getEffect(ModMobEffects.CARRION_BALM).getDuration() == CarrionBalmItem.EFFECT_DURATION_TICKS,
-                "Carrion Balm must last 2,400 ticks"
+                "Carrion Balm must last 900 ticks"
         );
 
         ItemStack oneDose = balm.finishUsingItem(twoDose, helper.getLevel(), player);
@@ -63,8 +63,8 @@ public final class CarrionBalmGameTests {
                 player.getEffect(ModMobEffects.CARRION_BALM).getDuration() == CarrionBalmItem.EFFECT_DURATION_TICKS,
                 "Reapplication must refresh rather than stack duration"
         );
-        ItemStack bottle = balm.finishUsingItem(oneDose, helper.getLevel(), player);
-        helper.assertTrue(bottle.is(Items.GLASS_BOTTLE) && bottle.getCount() == 1, "Final use must return one bottle");
+        ItemStack bowl = balm.finishUsingItem(oneDose, helper.getLevel(), player);
+        helper.assertTrue(bowl.is(Items.BOWL) && bowl.getCount() == 1, "Final use must return one bowl");
 
         player.getAbilities().instabuild = true;
         ItemStack creativeStack = new ItemStack(balm);
@@ -84,7 +84,7 @@ public final class CarrionBalmGameTests {
         );
         helper.assertTrue(!player.hasEffect(ModMobEffects.CARRION_BALM), "Interrupted application must not grant protection");
 
-        PersistentRemedyManager.apply(player, ModMobEffects.MOVEMENT_SALVE, 3_600);
+        PersistentRemedyManager.apply(player, ModMobEffects.MOVEMENT_SALVE, 2_400);
         balm.finishUsingItem(new ItemStack(balm), helper.getLevel(), player);
         helper.assertTrue(player.hasEffect(ModMobEffects.CARRION_BALM), "Carrion Balm must occupy the protective slot");
         helper.assertTrue(!player.hasEffect(ModMobEffects.MOVEMENT_SALVE), "Carrion Balm must replace another remedy");

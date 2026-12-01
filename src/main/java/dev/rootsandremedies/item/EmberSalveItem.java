@@ -3,7 +3,7 @@ package dev.rootsandremedies.item;
 import dev.rootsandremedies.registry.ModMobEffects;
 
 public final class EmberSalveItem extends EnvironmentalSalveItem {
-    public static final int EFFECT_DURATION_TICKS = 3_600;
+    public static final int EFFECT_DURATION_TICKS = 1_800;
 
     public EmberSalveItem(Properties properties) {
         super(

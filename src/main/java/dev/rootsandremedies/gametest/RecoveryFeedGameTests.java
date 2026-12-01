@@ -120,7 +120,7 @@ public final class RecoveryFeedGameTests {
                 injuredCow.getHealth() == expectedHealth,
                 "Shepherd's Salve must still heal 50% of maximum health"
         );
-        helper.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE), "Shepherd's Salve must still return a bottle");
+        helper.assertTrue(player.getMainHandItem().is(Items.BOWL), "Shepherd's Salve must return a bowl");
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(shepherdsSalve));
         injuredCow.setHealth(injuredCow.getMaxHealth());
         player.interactOn(injuredCow, InteractionHand.MAIN_HAND);

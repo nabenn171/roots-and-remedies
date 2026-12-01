@@ -75,7 +75,7 @@ public final class CreeperMuskGameTests {
                 "Interrupted offhand use must preserve all doses"
         );
 
-        PersistentRemedyManager.apply(protectedPlayer, ModMobEffects.CARRION_BALM, 2_400);
+        PersistentRemedyManager.apply(protectedPlayer, ModMobEffects.CARRION_BALM, 900);
         musk.finishUsingItem(new ItemStack(musk), helper.getLevel(), protectedPlayer);
         helper.assertTrue(protectedPlayer.hasEffect(ModMobEffects.CREEPER_MUSK), "Creeper Musk must occupy the protective slot");
         helper.assertTrue(!protectedPlayer.hasEffect(ModMobEffects.CARRION_BALM), "Creeper Musk must replace Carrion Balm");
@@ -90,7 +90,7 @@ public final class CreeperMuskGameTests {
         ordinary.tick();
         helper.assertTrue(ordinary.isRemoved(), "Ordinary natural fuse must still explode at 30 ticks");
 
-        protectedPlayer.addEffect(new MobEffectInstance(ModMobEffects.CREEPER_MUSK, 2_400));
+        protectedPlayer.addEffect(new MobEffectInstance(ModMobEffects.CREEPER_MUSK, 900));
         protectedPlayer.setPos(30.0, 2.0, 2.0);
         Creeper extended = naturalCreeper(helper, new BlockPos(30, 2, 2), protectedPlayer);
         tick(extended, 30);
@@ -143,7 +143,7 @@ public final class CreeperMuskGameTests {
                 "The next fuse must evaluate the current target and effect anew"
         );
 
-        protectedPlayer.addEffect(new MobEffectInstance(ModMobEffects.CREEPER_MUSK, 2_400));
+        protectedPlayer.addEffect(new MobEffectInstance(ModMobEffects.CREEPER_MUSK, 900));
         Creeper unrelated = naturalCreeper(helper, new BlockPos(120, 2, 2), ordinaryPlayer);
         unrelated.tick();
         helper.assertTrue(

@@ -47,10 +47,10 @@ public final class CreatureMuskGameTests {
 
     private static void runCreatureMuskTests(GameTestHelper helper) {
         Player user = addPlayer(helper, GameType.SURVIVAL);
-        verifyPreparation(helper, user, ModItems.FELINE_MUSK.get(), ModMobEffects.FELINE_MUSK);
-        verifyPreparation(helper, user, ModItems.WOLF_MUSK.get(), ModMobEffects.WOLF_MUSK);
+        verifyPreparation(helper, user, ModItems.FELINE_MUSK.get(), ModMobEffects.FELINE_MUSK, 600);
+        verifyPreparation(helper, user, ModItems.WOLF_MUSK.get(), ModMobEffects.WOLF_MUSK, 600);
 
-        user.addEffect(new MobEffectInstance(ModMobEffects.FELINE_MUSK, 2_400));
+        user.addEffect(new MobEffectInstance(ModMobEffects.FELINE_MUSK, 600));
         Creeper creeper = helper.spawn(EntityType.CREEPER, new BlockPos(4, 2, 4));
         positionNear(user, creeper, 3.0);
         ProtectivePlayerAvoidanceGoal felineGoal = findGoal(helper, creeper, ModMobEffects.FELINE_MUSK);
@@ -64,7 +64,7 @@ public final class CreatureMuskGameTests {
 
         user.removeEffect(ModMobEffects.FELINE_MUSK);
         helper.assertTrue(!felineGoal.canUse(), "Unprotected players must not directly trigger Feline avoidance");
-        user.addEffect(new MobEffectInstance(ModMobEffects.FELINE_MUSK, 2_400));
+        user.addEffect(new MobEffectInstance(ModMobEffects.FELINE_MUSK, 600));
 
         LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(helper.getLevel());
         helper.assertTrue(lightning != null, "Lightning fixture must exist");
@@ -87,7 +87,7 @@ public final class CreatureMuskGameTests {
         helper.assertTrue(!felineGoal.canUse(), "Creature must not avoid its active retaliation attacker");
 
         Player secondProtected = addPlayer(helper, GameType.SURVIVAL);
-        secondProtected.addEffect(new MobEffectInstance(ModMobEffects.FELINE_MUSK, 2_400));
+        secondProtected.addEffect(new MobEffectInstance(ModMobEffects.FELINE_MUSK, 600));
         positionNear(secondProtected, creeper, 4.0);
         positionNear(user, creeper, 3.0);
         helper.assertTrue(findUsablePath(felineGoal), "Retaliation against one player must not disable another player's protection");
@@ -145,7 +145,8 @@ public final class CreatureMuskGameTests {
             GameTestHelper helper,
             Player player,
             CreatureAvoidanceMuskItem item,
-            Holder<MobEffect> effect
+            Holder<MobEffect> effect,
+            int expectedDurationTicks
     ) {
         player.removeAllEffects();
         ItemStack full = new ItemStack(item);
@@ -156,7 +157,7 @@ public final class CreatureMuskGameTests {
         ItemStack two = item.finishUsingItem(full, helper.getLevel(), player);
         helper.assertTrue(MultiDosePreparationItem.getRemainingDoses(two) == 2, "First use must leave two doses");
         helper.assertTrue(player.hasEffect(effect), "Use must apply the configured protective effect");
-        helper.assertTrue(player.getEffect(effect).getDuration() == 2_400, "Protection must last 2,400 ticks");
+        helper.assertTrue(player.getEffect(effect).getDuration() == expectedDurationTicks, "Protection must use its approved duration");
         ItemStack one = item.finishUsingItem(two, helper.getLevel(), player);
         helper.assertTrue(MultiDosePreparationItem.getRemainingDoses(one) == 1, "Second use must leave one dose");
         helper.assertTrue(item.finishUsingItem(one, helper.getLevel(), player).is(Items.GLASS_BOTTLE), "Final use must return a bottle");
@@ -183,7 +184,7 @@ public final class CreatureMuskGameTests {
             BlockPos position
     ) {
         player.removeAllEffects();
-        player.addEffect(new MobEffectInstance(ModMobEffects.WOLF_MUSK, 2_400));
+        player.addEffect(new MobEffectInstance(ModMobEffects.WOLF_MUSK, 600));
         T skeleton = helper.spawn(type, position);
         positionNear(player, skeleton, 3.0);
         ProtectivePlayerAvoidanceGoal goal = findGoal(helper, skeleton, ModMobEffects.WOLF_MUSK);

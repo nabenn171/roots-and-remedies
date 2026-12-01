@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.UseAnim;
 
-/** Shared one-second application and bottle return for environmental salves. */
+/** Shared one-second application and bowl return for environmental salves. */
 public abstract class EnvironmentalSalveItem extends SingleUsePreparationItem {
     public static final int APPLICATION_DURATION_TICKS = 20;
 
@@ -62,7 +62,7 @@ public abstract class EnvironmentalSalveItem extends SingleUsePreparationItem {
 
     @Override
     protected final ItemStack getReturnedContainer() {
-        return new ItemStack(Items.GLASS_BOTTLE);
+        return new ItemStack(Items.BOWL);
     }
 
     @Override

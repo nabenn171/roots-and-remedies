@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_phantom_membrane": {
-      "conditions": { "items": [ { "items": "minecraft:phantom_membrane" } ] },
+    "has_raw_cod": {
+      "conditions": { "items": [ { "items": "minecraft:cod" } ] },
       "trigger": "minecraft:inventory_changed"
     },
     "has_the_recipe": {
@@ -10,6 +10,6 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [ [ "has_phantom_membrane", "has_the_recipe" ] ],
+  "requirements": [ [ "has_raw_cod", "has_the_recipe" ] ],
   "rewards": { "recipes": [ "rootsandremedies:feline_musk" ] }
 }

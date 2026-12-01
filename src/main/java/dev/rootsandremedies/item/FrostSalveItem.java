@@ -3,7 +3,7 @@ package dev.rootsandremedies.item;
 import dev.rootsandremedies.registry.ModMobEffects;
 
 public final class FrostSalveItem extends EnvironmentalSalveItem {
-    public static final int EFFECT_DURATION_TICKS = 6_000;
+    public static final int EFFECT_DURATION_TICKS = 3_000;
 
     public FrostSalveItem(Properties properties) {
         super(

@@ -15,18 +15,19 @@ import net.minecraft.world.item.UseAnim;
 /** Shared three-dose application behavior for creature musks and repellents. */
 public final class CreatureAvoidanceMuskItem extends MultiDosePreparationItem {
     public static final int APPLICATION_DURATION_TICKS = 20;
-    public static final int EFFECT_DURATION_TICKS = 2_400;
-
     private final Holder<MobEffect> effect;
+    private final int effectDurationTicks;
     private final String tooltipPrefix;
 
     public CreatureAvoidanceMuskItem(
             Properties properties,
             Holder<MobEffect> effect,
+            int effectDurationTicks,
             String tooltipPrefix
     ) {
         super(properties, APPLICATION_DURATION_TICKS, UseAnim.BRUSH);
         this.effect = effect;
+        this.effectDurationTicks = effectDurationTicks;
         this.tooltipPrefix = tooltipPrefix;
     }
 
@@ -37,7 +38,7 @@ public final class CreatureAvoidanceMuskItem extends MultiDosePreparationItem {
 
     @Override
     protected boolean applyTreatment(Player player) {
-        PersistentRemedyManager.apply(player, this.effect, EFFECT_DURATION_TICKS);
+        PersistentRemedyManager.apply(player, this.effect, this.effectDurationTicks);
         player.level().playSound(
                 null,
                 player.getX(),

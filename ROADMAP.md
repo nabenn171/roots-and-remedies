@@ -364,14 +364,42 @@ Fractional-cost policy: Medicinal Wrap exhausts saturation first. If fractional 
 | Production release-JAR and artwork audit | Passed | Required classes/resources and 0.0.12 metadata are present, all 67 JSON resources parse, no GameTest class is packaged, both dose predicates map correctly, and source/project/JAR SHA-256 hashes match for all six owner item textures. |
 | Manual gameplay, rendering, multiplayer, compatibility, and JEI | Pending | Native Silverfish ally-alert code was source-verified as direct target assignment outside the new filter, but live multi-silverfish alerting remains part of manual gameplay validation. |
 
-## 0.1.0 — Medicinal preparations
+## 0.1.0 — Base content balancing
 
-- [x] Herbal Antidote.
-- [x] Medicinal Wrap.
-- [x] Wound Dressing.
-- [x] Cure-all regression testing.
-- [x] Shared healing logic.
-- [x] Persistent remedy management.
+- [x] Preserve the complete 0.0.12 working build in local Git checkpoint `e0b3c4f` before balancing changes.
+- [x] Set the ten finalized per-application protective durations: Herbal Antidote 900 ticks; Movement Salve 2,400; Ember Salve 1,800; Frost Salve 3,000; Carrion Balm 900; Creeper Musk 900; Feline Musk 600; Wolf Musk 600; Hoglin Repellent 900; Silverfish Repellent 1,200.
+- [x] Keep every crafted preparation at or below 180 seconds of total potential protection.
+- [x] Update all ten duration tooltips to match the runtime values.
+- [x] Update Feline Musk, Carrion Balm, Movement Salve, Ember Salve, Frost Salve, and Shepherd's Salve to their finalized shapeless recipes, with Feline Musk recipe discovery triggered by raw cod.
+- [x] Extend the shared multi-dose framework with preparation-selected empty containers while retaining glass bottles as the default; Carrion Balm now returns a bowl after only its final dose.
+- [x] Return bowls from successful Survival applications of Movement Salve, Ember Salve, Frost Salve, and Shepherd's Salve; preserve Creative, invalid, interrupted, hand, stack, full-inventory, and server-authoritative behavior in the shared container paths.
+- [x] Preserve Minecraft 1.21.1, NeoForge 21.1.267, all artwork, item models, dose predicates, potency, dose counts, application times, animations, exclusivity, and retaliation rules.
+- [x] Update the development version and current documentation to 0.1.0.
+- [ ] Complete the manual master gameplay checks listed below before publication.
+
+### 0.1.0 automated validation record
+
+| Validation | Result | Notes |
+| --- | --- | --- |
+| Local Git checkpoint | Passed | Commit `e0b3c4f` preserves the complete working 0.0.12 project without staging unrelated sibling workspace files. |
+| Java 21 compilation | Passed | `compileJava` completed with Eclipse Temurin 21.0.13. |
+| NeoForge GameTests | Passed | All 6 required tests passed on 2026-12-01. Coverage includes all ten exact durations; 3→2→1 multi-dose transitions and partial-dose item serialization; Carrion's final bowl; bottled final-dose glass returns; salve bowls; Creative/interrupted/invalid/offhand behavior; effect refresh/exclusivity/milk removal; healing, cleansing, targeting, avoidance, retaliation, and creeper fuse regressions. |
+| Recipe, tooltip, and resource audit | Passed | All 67 source JSON files parse. The six finalized shapeless recipes each yield one item, Feline discovery uses raw cod, and tooltip strings match the approved durations. Multi-dose outputs retain the registered three-dose default. |
+| Artwork/model preservation | Passed | No texture or model differs from checkpoint `e0b3c4f`; all 41 packaged PNG hashes match their source files. |
+| Java 21 clean build | Passed | `clean build` generated `rootsandremedies-0.1.0.jar`. The JAR reports version 0.1.0, contains the updated data/assets, and excludes GameTest classes. |
+| Development client startup | Passed | Version 0.1.0 loaded mod resources, client setup, sound, and texture atlases without matching Roots & Remedies model, texture, mixin, or class-loading errors; the run was intentionally stopped after startup validation. |
+| Dedicated-server startup | Passed | Version 0.1.0 loaded 1,306 recipes and 1,415 advancements and reached `Done` without client-only loading errors; the run was intentionally stopped after startup validation. |
+| Manual gameplay and multiplayer | Pending | Automated validation is not a claim of visible HUD/tooltips, hands-on crafting, inventory edge cases, save/reload, or live multiplayer behavior. |
+
+### 0.1.0 outstanding master gameplay checks
+
+- [ ] Craft each of the six changed recipes in Survival and verify each output starts in the correct full state; confirm Feline Musk unlocks from acquiring raw cod.
+- [ ] Apply every protective preparation and compare the visible tooltip/status duration with the approved value; reapply the same remedy and replace it with a different remedy.
+- [ ] Verify Movement, Ember, Frost, and Shepherd's Salves return exactly one bowl from the last item, from a larger stack, in both hands, and with a full inventory (one recoverable dropped bowl, no duplication or loss).
+- [ ] Verify Carrion Balm transitions 3→2→1→bowl, never returns a bowl early, persists partial doses through save/reload, and works from both hands.
+- [ ] Verify Cure-all, Herbal Antidote, Creeper Musk, Feline Musk, Wolf Musk, Hoglin Repellent, and Silverfish Repellent still end in exactly one glass bottle.
+- [ ] Repeat container, duration, invalid/interrupted-use, save/reload, and effect behavior checks on a dedicated server with two players and ordinary latency.
+- [ ] Run the final cross-mod compatibility, recipe-viewer, resource-pack, and publication checklist; do not publish until it passes.
 
 ## 0.2.0 — Animal care
 

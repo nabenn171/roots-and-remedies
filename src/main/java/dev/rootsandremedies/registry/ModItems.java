@@ -60,6 +60,7 @@ public final class ModItems {
                     new Item.Properties().stacksTo(1).setNoRepair()
                             .component(ModDataComponents.REMAINING_DOSES.get(), MultiDosePreparationItem.MAX_DOSES),
                     ModMobEffects.FELINE_MUSK,
+                    600,
                     "tooltip.rootsandremedies.feline_musk"
             )
     );
@@ -70,6 +71,7 @@ public final class ModItems {
                     new Item.Properties().stacksTo(1).setNoRepair()
                             .component(ModDataComponents.REMAINING_DOSES.get(), MultiDosePreparationItem.MAX_DOSES),
                     ModMobEffects.WOLF_MUSK,
+                    600,
                     "tooltip.rootsandremedies.wolf_musk"
             )
     );
@@ -80,6 +82,7 @@ public final class ModItems {
                     new Item.Properties().stacksTo(1).setNoRepair()
                             .component(ModDataComponents.REMAINING_DOSES.get(), MultiDosePreparationItem.MAX_DOSES),
                     ModMobEffects.HOGLIN_REPELLENT,
+                    900,
                     "tooltip.rootsandremedies.hoglin_repellent"
             )
     );
@@ -90,6 +93,7 @@ public final class ModItems {
                     new Item.Properties().stacksTo(1).setNoRepair()
                             .component(ModDataComponents.REMAINING_DOSES.get(), MultiDosePreparationItem.MAX_DOSES),
                     ModMobEffects.SILVERFISH_REPELLENT,
+                    1_200,
                     "tooltip.rootsandremedies.silverfish_repellent"
             )
     );

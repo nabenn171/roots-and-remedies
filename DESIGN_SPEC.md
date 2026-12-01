@@ -46,23 +46,23 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 | Medicinal Wrap | Paper, oxeye daisy, honey bottle | 2 | Stackable to 16 |
 | Wound Dressing | Paper, azure bluet, string | 2 | Stackable to 16 |
 | Cure-all | Milk bucket, honey bottle, oxeye daisy, gold nugget | 1 | 3 doses |
-| Movement Salve | Slimeball, honeycomb, kelp, glass bottle | 1 | Stackable to 16 |
-| Ember Salve | Charcoal, poppy, honeycomb, glass bottle | 1 | Stackable to 16 |
-| Frost Salve | Rabbit hide, blue orchid, honeycomb, glass bottle | 1 | Stackable to 16 |
-| Carrion Balm | Rotten flesh, leather, amethyst shard, honeycomb, glass bottle | 1 | 3 doses |
+| Movement Salve | Slimeball, kelp, bowl | 1 | Stackable to 16 |
+| Ember Salve | Charcoal, poppy, honeycomb, bowl | 1 | Stackable to 16 |
+| Frost Salve | Rabbit hide, blue orchid, honeycomb, bowl | 1 | Stackable to 16 |
+| Carrion Balm | Rotten flesh, brown mushroom, honeycomb, bowl | 1 | 3 doses |
 | Creeper Musk | Gunpowder, brown mushroom, ink sac, glass bottle | 1 | 3 doses |
-| Feline Musk | Cod, phantom membrane, fern, glass bottle | 1 | 3 doses |
+| Feline Musk | Raw cod, raw salmon, fern, glass bottle | 1 | 3 doses |
 | Wolf Musk | Bone, rabbit hide, fern, sweet berries, glass bottle | 1 | 3 doses |
 | Hoglin Repellent | Warped fungus, crimson roots, honeycomb, glass bottle | 1 | 3 doses |
 | Silverfish Repellent | Charcoal, ink sac, red mushroom, glass bottle | 1 | 3 doses |
-| Shepherd's Salve | Oxeye daisy, wheat, honeycomb, glass bottle | 1 | Stackable to 16 |
+| Shepherd's Salve | Oxeye daisy, wheat, honeycomb, bowl | 1 | Stackable to 16 |
 | Recovery Feed | Wheat, milk bucket, allium | 2 | Stackable to 16 |
 
 ## Preparation specifications
 
 ### Herbal Antidote
 
-- Duration: 120 seconds.
+- Duration: 45 seconds per application (900 ticks; 135 seconds across all three doses).
 - Drinking time: 1.6 seconds.
 - Completely prevents new Poison effects directly inflicted by bees and spiders, including cave spiders.
 - Does not prevent direct attack damage.
@@ -102,7 +102,7 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 ### Movement Salve
 
 - Single-use preparation, stackable to 16.
-- Duration: 180 seconds.
+- Duration: 120 seconds (2,400 ticks).
 - Application time: 1 second.
 - Reduces eligible block-based movement penalties by 75%.
 - Eligible blocks include cobwebs, honey blocks, slime blocks, mud where applicable, and sweet berry bushes.
@@ -116,7 +116,7 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 ### Ember Salve
 
 - Single-use preparation, stackable to 16.
-- Duration: 180 seconds.
+- Duration: 90 seconds (1,800 ticks).
 - Application time: 1 second.
 - Reduces residual burning duration by 75%.
 - Does not grant fire immunity.
@@ -128,7 +128,7 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 ### Frost Salve
 
 - Single-use preparation, stackable to 16.
-- Duration: 300 seconds.
+- Duration: 150 seconds (3,000 ticks).
 - Application time: 1 second.
 - Clears existing freezing upon application.
 - Prevents new freezing accumulation and freezing damage while active.
@@ -139,7 +139,7 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 ### Carrion Balm
 
 - Multi-dose preparation with 3 doses.
-- Duration: 120 seconds.
+- Duration: 45 seconds per application (900 ticks; 135 seconds across all three doses).
 - Application time: 1 second.
 - Uses the brush animation while applying.
 - Reduces eligible undead detection range by 60%.
@@ -153,7 +153,7 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 ### Creeper Musk
 
 - Multi-dose preparation with 3 doses.
-- Duration: 120 seconds.
+- Duration: 45 seconds per application (900 ticks; 135 seconds across all three doses).
 - Application time: 1 second.
 - Uses the brush animation while applying.
 - Doubles the creeper's configured fuse duration when a natural swell sequence begins against the protected player; the vanilla 30-tick fuse becomes 60 ticks.
@@ -167,7 +167,7 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 ### Feline Musk
 
 - Multi-dose preparation with 3 doses.
-- Duration: 120 seconds.
+- Duration: 30 seconds per application (600 ticks; 90 seconds across all three doses).
 - Application time: 1 second.
 - Uses the brush animation while applying.
 - Causes creepers, including charged creepers, to avoid the treated player similarly to their natural avoidance of cats.
@@ -181,7 +181,7 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 ### Wolf Musk
 
 - Multi-dose preparation with 3 doses.
-- Duration: 120 seconds.
+- Duration: 30 seconds per application (600 ticks; 90 seconds across all three doses).
 - Application time: 1 second.
 - Uses the brush animation while applying.
 - Causes eligible skeleton-type mobs to avoid the treated player similarly to natural wolf avoidance.
@@ -196,7 +196,7 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 ### Hoglin Repellent
 
 - Multi-dose preparation with 3 doses.
-- Duration: 120 seconds.
+- Duration: 45 seconds per application (900 ticks; 135 seconds across all three doses).
 - Application time: 1 second.
 - Uses the brush animation while applying.
 - Causes hoglins to avoid the treated player in a manner inspired by warped-fungus avoidance.
@@ -211,7 +211,7 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 ### Silverfish Repellent
 
 - Multi-dose preparation with 3 doses.
-- Duration: 120 seconds.
+- Duration: 60 seconds per application (1,200 ticks; 180 seconds across all three doses).
 - Application time: 1 second.
 - Uses the brush animation while applying.
 - Prevents silverfish from initiating combat against the treated player.
@@ -229,8 +229,8 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 - Instant application.
 - Restores 50% of the animal's maximum health, capped at maximum health.
 - Cannot be consumed on a healthy animal.
-- A successful Survival application consumes one salve and returns one vanilla glass bottle.
-- Creative applications consume no salve and return no bottle.
+- A successful Survival application consumes one salve and returns one vanilla bowl.
+- Creative applications consume no salve and return no bowl.
 - Does not trigger breeding, taming, or accelerated growth.
 - Players may treat other players' companions.
 
@@ -258,7 +258,7 @@ Eight preparations use a shared three-dose container system.
 - Maximum stack size: 1.
 - Newly crafted containers have three doses.
 - Successful applications consume one dose.
-- The final application returns an empty vanilla glass bottle.
+- The final application returns the preparation's empty vanilla container: a bowl for Carrion Balm and a glass bottle for the seven bottled preparations.
 - Interrupted or invalid applications do not consume doses.
 - Remaining doses use a custom item data component and persist through saving, loading, dropping, and transferring.
 - Three distinct visual fill levels are required.
@@ -271,7 +271,7 @@ Eight preparations use a shared three-dose container system.
 
 ## Environmental salve consumption
 
-Movement Salve, Ember Salve, and Frost Salve are single-use preparations that stack to 16. A successful completed Survival application consumes exactly one salve and returns one vanilla glass bottle. The last salve in a held stack is replaced by the bottle; use from a larger stack inserts the bottle into inventory or drops it when inventory is full. Creative applications consume no salve and generate no bottle. Interrupted applications consume nothing.
+Movement Salve, Ember Salve, and Frost Salve are single-use preparations that stack to 16. A successful completed Survival application consumes exactly one salve and returns one vanilla bowl. The last salve in a held stack is replaced by the bowl; use from a larger stack inserts the bowl into inventory or drops it when inventory is full. Creative applications consume no salve and generate no bowl. Interrupted applications consume nothing.
 
 ## Universal effect management
 

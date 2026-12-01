@@ -13,7 +13,7 @@ import net.minecraft.world.item.UseAnim;
 
 public final class CreeperMuskItem extends MultiDosePreparationItem {
     public static final int APPLICATION_DURATION_TICKS = 20;
-    public static final int EFFECT_DURATION_TICKS = 2_400;
+    public static final int EFFECT_DURATION_TICKS = 900;
 
     public CreeperMuskItem(Properties properties) {
         super(properties, APPLICATION_DURATION_TICKS, UseAnim.BRUSH);

@@ -65,7 +65,7 @@ public final class ShepherdsSalveItem extends EntityTargetedPreparationItem {
 
     @Override
     protected void finishSuccessfulApplication(Player player, InteractionHand hand) {
-        consumeOneAndReturnContainer(player, hand, new ItemStack(Items.GLASS_BOTTLE));
+        consumeOneAndReturnContainer(player, hand, new ItemStack(Items.BOWL));
     }
 
     @Override

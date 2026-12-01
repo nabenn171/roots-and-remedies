@@ -3,7 +3,7 @@ package dev.rootsandremedies.item;
 import dev.rootsandremedies.registry.ModMobEffects;
 
 public final class MovementSalveItem extends EnvironmentalSalveItem {
-    public static final int EFFECT_DURATION_TICKS = 3_600;
+    public static final int EFFECT_DURATION_TICKS = 2_400;
 
     public MovementSalveItem(Properties properties) {
         super(

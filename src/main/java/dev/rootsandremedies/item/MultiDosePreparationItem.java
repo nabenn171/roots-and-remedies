@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.UseAnim;
 
@@ -46,7 +47,12 @@ public abstract class MultiDosePreparationItem extends PreparationItem {
             return updatedStack;
         }
 
-        return new ItemStack(Items.GLASS_BOTTLE);
+        return new ItemStack(getEmptyContainer());
+    }
+
+    /** The empty vessel returned after the final dose. Bottled remedies use glass by default. */
+    protected Item getEmptyContainer() {
+        return Items.GLASS_BOTTLE;
     }
 
     @Override

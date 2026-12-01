@@ -54,8 +54,8 @@ public final class RepellentGameTests {
 
     private static void runRepellentTests(GameTestHelper helper) {
         Player user = addPlayer(helper, GameType.SURVIVAL);
-        verifyPreparation(helper, user, ModItems.HOGLIN_REPELLENT.get(), ModMobEffects.HOGLIN_REPELLENT);
-        verifyPreparation(helper, user, ModItems.SILVERFISH_REPELLENT.get(), ModMobEffects.SILVERFISH_REPELLENT);
+        verifyPreparation(helper, user, ModItems.HOGLIN_REPELLENT.get(), ModMobEffects.HOGLIN_REPELLENT, 900);
+        verifyPreparation(helper, user, ModItems.SILVERFISH_REPELLENT.get(), ModMobEffects.SILVERFISH_REPELLENT, 1_200);
         verifyExclusivityAndRefresh(helper, user);
         verifyHoglinBrainAvoidance(helper, user);
         verifySilverfishTargeting(helper, user);
@@ -66,7 +66,8 @@ public final class RepellentGameTests {
             GameTestHelper helper,
             Player player,
             CreatureAvoidanceMuskItem item,
-            Holder<MobEffect> effect
+            Holder<MobEffect> effect,
+            int expectedDurationTicks
     ) {
         player.removeAllEffects();
         ItemStack full = new ItemStack(item);
@@ -77,7 +78,7 @@ public final class RepellentGameTests {
         ItemStack two = item.finishUsingItem(full, helper.getLevel(), player);
         helper.assertTrue(MultiDosePreparationItem.getRemainingDoses(two) == 2, "First use must leave two doses");
         helper.assertTrue(player.hasEffect(effect), "Use must apply the configured repellent effect");
-        helper.assertTrue(player.getEffect(effect).getDuration() == 2_400, "Repellent must last 2,400 ticks");
+        helper.assertTrue(player.getEffect(effect).getDuration() == expectedDurationTicks, "Repellent must use its approved duration");
         ItemStack one = item.finishUsingItem(two, helper.getLevel(), player);
         helper.assertTrue(MultiDosePreparationItem.getRemainingDoses(one) == 1, "Second use must leave one dose");
         helper.assertTrue(item.finishUsingItem(one, helper.getLevel(), player).is(Items.GLASS_BOTTLE), "Final use must return a bottle");
@@ -109,14 +110,14 @@ public final class RepellentGameTests {
         player.removeEffect(ModMobEffects.SILVERFISH_REPELLENT);
         player.addEffect(new MobEffectInstance(ModMobEffects.SILVERFISH_REPELLENT, 20));
         silverfishItem.finishUsingItem(new ItemStack(silverfishItem), helper.getLevel(), player);
-        helper.assertTrue(player.getEffect(ModMobEffects.SILVERFISH_REPELLENT).getDuration() == 2_400, "Reapplication must refresh duration");
+        helper.assertTrue(player.getEffect(ModMobEffects.SILVERFISH_REPELLENT).getDuration() == 1_200, "Reapplication must refresh duration");
         player.removeEffectsCuredBy(EffectCures.MILK);
         helper.assertTrue(!player.hasEffect(ModMobEffects.SILVERFISH_REPELLENT), "Milk must remove the repellent");
     }
 
     private static void verifyHoglinBrainAvoidance(GameTestHelper helper, Player player) {
         player.removeAllEffects();
-        player.addEffect(new MobEffectInstance(ModMobEffects.HOGLIN_REPELLENT, 2_400));
+        player.addEffect(new MobEffectInstance(ModMobEffects.HOGLIN_REPELLENT, 900));
         Hoglin adult = helper.spawn(EntityType.HOGLIN, new BlockPos(8, 2, 8));
         adult.setOnGround(true);
         player.setPos(adult.getX() + 3.0, adult.getY(), adult.getZ());
@@ -147,7 +148,7 @@ public final class RepellentGameTests {
         HoglinRepellentAi.updateAvoidance(adult);
         helper.assertTrue(adult.getBrain().hasMemoryValue(MemoryModuleType.NEAREST_REPELLENT), "Native warped-fungus memory must remain untouched");
 
-        player.addEffect(new MobEffectInstance(ModMobEffects.HOGLIN_REPELLENT, 2_400));
+        player.addEffect(new MobEffectInstance(ModMobEffects.HOGLIN_REPELLENT, 900));
         setVisiblePlayer(adult, player);
         HoglinRepellentAi.updateAvoidance(adult);
         adult.invulnerableTime = 0;
@@ -197,7 +198,7 @@ public final class RepellentGameTests {
         helper.assertTrue(naturalAcquisition.test(silverfish, player), "Silverfish initial-acquisition conditions must accept an unprotected player");
         silverfish.setTarget(player);
 
-        player.addEffect(new MobEffectInstance(ModMobEffects.SILVERFISH_REPELLENT, 2_400));
+        player.addEffect(new MobEffectInstance(ModMobEffects.SILVERFISH_REPELLENT, 1_200));
         helper.assertTrue(naturalGoal.canContinueToUse(), "Applying repellent must not interrupt existing combat");
         silverfish.setTarget(null);
         helper.assertTrue(!naturalAcquisition.test(silverfish, player), "Silverfish initial-acquisition conditions must reject a protected player");
