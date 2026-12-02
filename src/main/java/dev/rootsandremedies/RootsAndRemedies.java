@@ -3,10 +3,12 @@ package dev.rootsandremedies;
 import dev.rootsandremedies.event.VenomProtectionEvents;
 import dev.rootsandremedies.event.AnimalTreatmentEvents;
 import dev.rootsandremedies.event.CreatureAvoidanceEvents;
+import dev.rootsandremedies.event.ExplorationRemedyEvents;
 import dev.rootsandremedies.registry.ModCreativeTabs;
 import dev.rootsandremedies.registry.ModDataComponents;
 import dev.rootsandremedies.registry.ModMobEffects;
 import dev.rootsandremedies.registry.ModItems;
+import dev.rootsandremedies.registry.ModRecipeSerializers;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -17,6 +19,7 @@ public final class RootsAndRemedies {
 
     public RootsAndRemedies(IEventBus modEventBus) {
         ModDataComponents.register(modEventBus);
+        ModRecipeSerializers.register(modEventBus);
         ModMobEffects.register(modEventBus);
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
@@ -24,5 +27,6 @@ public final class RootsAndRemedies {
         NeoForge.EVENT_BUS.addListener(AnimalTreatmentEvents::onEntityInteract);
         NeoForge.EVENT_BUS.addListener(CreatureAvoidanceEvents::onEntityJoin);
         NeoForge.EVENT_BUS.addListener(CreatureAvoidanceEvents::onLivingDamage);
+        NeoForge.EVENT_BUS.addListener(ExplorationRemedyEvents::onLivingBreathe);
     }
 }

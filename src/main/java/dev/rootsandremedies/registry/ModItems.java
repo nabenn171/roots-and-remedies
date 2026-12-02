@@ -2,10 +2,12 @@ package dev.rootsandremedies.registry;
 
 import dev.rootsandremedies.RootsAndRemedies;
 import dev.rootsandremedies.item.CureAllItem;
+import dev.rootsandremedies.item.AnglersBaitItem;
 import dev.rootsandremedies.item.CarrionBalmItem;
 import dev.rootsandremedies.item.CreeperMuskItem;
 import dev.rootsandremedies.item.CreatureAvoidanceMuskItem;
 import dev.rootsandremedies.item.EmberSalveItem;
+import dev.rootsandremedies.item.DiversTonicItem;
 import dev.rootsandremedies.item.FrostSalveItem;
 import dev.rootsandremedies.item.HerbalAntidoteItem;
 import dev.rootsandremedies.item.MedicinalWrapItem;
@@ -131,6 +133,16 @@ public final class ModItems {
     public static final DeferredItem<FrostSalveItem> FROST_SALVE = ITEMS.register(
             "frost_salve",
             () -> new FrostSalveItem(new Item.Properties().stacksTo(16).setNoRepair())
+    );
+
+    public static final DeferredItem<DiversTonicItem> DIVERS_TONIC = ITEMS.register(
+            "divers_tonic",
+            () -> new DiversTonicItem(new Item.Properties().stacksTo(16).setNoRepair())
+    );
+
+    public static final DeferredItem<AnglersBaitItem> ANGLERS_BAIT = ITEMS.register(
+            "anglers_bait",
+            () -> new AnglersBaitItem(new Item.Properties().stacksTo(16).setNoRepair())
     );
 
     private ModItems() {

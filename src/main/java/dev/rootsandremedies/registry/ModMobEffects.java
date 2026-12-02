@@ -9,6 +9,7 @@ import dev.rootsandremedies.effect.FrostSalveEffect;
 import dev.rootsandremedies.effect.HealingTreatmentEffect;
 import dev.rootsandremedies.effect.HerbalAntidoteEffect;
 import dev.rootsandremedies.effect.MovementSalveEffect;
+import dev.rootsandremedies.effect.ExplorationRemedyEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.neoforged.bus.api.IEventBus;
@@ -51,6 +52,12 @@ public final class ModMobEffects {
 
     public static final DeferredHolder<MobEffect, CreatureMuskEffect> SILVERFISH_REPELLENT =
             EFFECTS.register("silverfish_repellent", () -> new CreatureMuskEffect(0x7383A8));
+
+    public static final DeferredHolder<MobEffect, ExplorationRemedyEffect> DIVERS_TONIC =
+            EFFECTS.register("divers_tonic", () -> new ExplorationRemedyEffect(0x25C9D0));
+
+    public static final DeferredHolder<MobEffect, ExplorationRemedyEffect> ANGLERS_BAIT =
+            EFFECTS.register("anglers_bait", () -> new ExplorationRemedyEffect(0x8B6739));
 
     private ModMobEffects() {
     }

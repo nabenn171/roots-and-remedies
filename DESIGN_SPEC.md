@@ -57,6 +57,8 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 | Silverfish Repellent | Charcoal, ink sac, red mushroom, glass bottle | 1 | 3 doses |
 | Shepherd's Salve | Oxeye daisy, wheat, honeycomb, bowl | 1 | Stackable to 16 |
 | Recovery Feed | Wheat, milk bucket, allium | 2 | Stackable to 16 |
+| Diver's Tonic | Kelp, seagrass, honey bottle | 1 | Stackable to 16 |
+| Angler's Bait | Spider eye, wheat seeds, kelp | 2 | Stackable to 16 |
 
 ## Preparation specifications
 
@@ -222,6 +224,30 @@ All recipes are shapeless crafting-table recipes. Unless stated otherwise, each 
 - Does not affect endermites.
 - Persistent exclusive remedy.
 
+### Diver's Tonic
+
+- Single-use preparation, stackable to 16.
+- Duration: 90 seconds (1,800 ticks).
+- Drinking time: 1.6 seconds with the vanilla drinking animation and sound.
+- Reduces underwater oxygen consumption by 50% without granting Water Breathing.
+- Alternates only positive air-consumption opportunities exposed after vanilla Respiration/Oxygen Bonus calculations.
+- Does not increase maximum air, restore current air, alter the bubble HUD, change surfacing recovery, slow depleted-air drowning cadence, reduce drowning damage, or affect swimming, mining, or visibility.
+- Water Breathing, Conduit Power, turtle shells, Respiration, bubble columns, air pockets, and Creative invulnerability retain vanilla behavior.
+- Successful Survival use returns one glass bottle; Creative use returns none.
+- The honey bottle is incorporated into the crafted tonic, so the recipe suppresses only that ingredient's usual glass-bottle crafting remainder.
+- Persistent exclusive remedy; milk and Cure-all remove it.
+
+### Angler's Bait
+
+- Single-use preparation, stackable to 16.
+- Duration: 90 seconds (1,800 ticks).
+- Application time: 1 second with the brush animation.
+- Reduces each newly initialized eligible fishing wait by 35%, rounded up to 65% of the untreated wait, after vanilla Lure subtraction.
+- Applies once per waiting period owned by the protected player. A wait initialized while active retains its adjusted value after expiry; later waits are normal unless protection is active again.
+- Rain, sky visibility, fish approach, bite window, rod durability, Luck of the Sea, open-water checks, loot tables, experience, catch count, and reeling remain vanilla.
+- Does not attach data to fishing rods, affect another player's bobber, create instant bites, return a container, or add a fishing interface.
+- Persistent exclusive remedy; milk and Cure-all remove it.
+
 ### Shepherd's Salve
 
 - Single-use preparation, stackable to 16.
@@ -289,7 +315,7 @@ Movement Salve, Ember Salve, and Frost Salve are single-use preparations that st
 ## Universal application rules
 
 - Self-applied preparations require holding right-click until application completes.
-- Herbal Antidote and Cure-all use vanilla drinking animations.
+- Herbal Antidote, Cure-all, and Diver's Tonic use vanilla drinking animations.
 - Salves, balms, musk, wraps, and dressings use suitable existing vanilla item-use animations.
 - Animal treatments use direct right-click interactions.
 - Both main hand and offhand are supported.

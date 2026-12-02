@@ -1,0 +1,13 @@
+{
+  "type": "rootsandremedies:contained_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:kelp" },
+    { "item": "minecraft:seagrass" },
+    { "item": "minecraft:honey_bottle" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rootsandremedies:divers_tonic"
+  }
+}

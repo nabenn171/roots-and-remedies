@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_wheat_seeds": {
+      "conditions": { "items": [{ "items": "minecraft:wheat_seeds" }] },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": { "recipe": "rootsandremedies:anglers_bait" },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [["has_wheat_seeds", "has_the_recipe"]],
+  "rewards": { "recipes": ["rootsandremedies:anglers_bait"] }
+}

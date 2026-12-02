@@ -15,6 +15,8 @@
   "item.rootsandremedies.wolf_musk": "Wolf Musk",
   "item.rootsandremedies.hoglin_repellent": "Hoglin Repellent",
   "item.rootsandremedies.silverfish_repellent": "Silverfish Repellent",
+  "item.rootsandremedies.divers_tonic": "Diver's Tonic",
+  "item.rootsandremedies.anglers_bait": "Angler's Bait",
   "effect.rootsandremedies.healing_treatment": "Healing Treatment",
   "effect.rootsandremedies.herbal_antidote": "Herbal Antidote",
   "effect.rootsandremedies.movement_salve": "Movement Salve",
@@ -26,6 +28,8 @@
   "effect.rootsandremedies.wolf_musk": "Wolf Musk",
   "effect.rootsandremedies.hoglin_repellent": "Hoglin Repellent",
   "effect.rootsandremedies.silverfish_repellent": "Silverfish Repellent",
+  "effect.rootsandremedies.divers_tonic": "Diver's Tonic",
+  "effect.rootsandremedies.anglers_bait": "Angler's Bait",
   "tooltip.rootsandremedies.cure_all.cleanses": "Cleanses status effects that milk can cure.",
   "tooltip.rootsandremedies.cure_all.beneficial_warning": "Also removes beneficial effects.",
   "tooltip.rootsandremedies.cure_all.heals": "Restores 1 heart.",
@@ -62,5 +66,10 @@
   "tooltip.rootsandremedies.hoglin_repellent.duration": "Duration: 0:45",
   "tooltip.rootsandremedies.silverfish_repellent.protection": "Prevents silverfish from naturally targeting you.",
   "tooltip.rootsandremedies.silverfish_repellent.retaliation": "Does not prevent retaliation or interrupt existing combat.",
-  "tooltip.rootsandremedies.silverfish_repellent.duration": "Duration: 1:00"
+  "tooltip.rootsandremedies.silverfish_repellent.duration": "Duration: 1:00",
+  "tooltip.rootsandremedies.divers_tonic.protection": "Slows underwater oxygen consumption by 50%.",
+  "tooltip.rootsandremedies.divers_tonic.duration": "Duration: 1:30",
+  "tooltip.rootsandremedies.anglers_bait.benefit": "Reduces fishing wait times by 35%.",
+  "tooltip.rootsandremedies.anglers_bait.limitation": "Does not affect loot quality.",
+  "tooltip.rootsandremedies.anglers_bait.duration": "Duration: 1:30"
 }

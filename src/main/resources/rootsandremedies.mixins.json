@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "EntityMovementMixin",
+    "FishingHookMixin",
     "CreeperMixin",
     "HoglinAiMixin",
     "SlimeBlockMixin",

@@ -32,6 +32,15 @@ Dedicated 18×18 status-effect icons for these three environmental salves remain
 
 These placeholders are not final Roots & Remedies artwork and must be replaced when the project owner supplies dedicated effect icons.
 
+The project owner supplied finalized 16×16 item textures for Diver's Tonic and Angler's Bait in milestone 0.1.1. They are installed byte-for-byte as `textures/item/divers_tonic.png` (SHA-256 `2FF2B367EB33007DC96052BDB736F58D0980B16684CCACC8A04418666F0F40B5`) and `textures/item/anglers_bait.png` (SHA-256 `09CA3E6E78CF59587DC3C6C0407B58804C598FC94BFABD7C412A50A3F106D156`). These item textures are final and must not be edited without authorization.
+
+Dedicated 18×18 status-effect icons for both preparations remain outstanding. Development builds use unchanged Minecraft 1.21.1 icons as explicit temporary placeholders:
+
+- Diver's Tonic: vanilla Water Breathing icon, SHA-256 `ACA71BB909882EA11FAEAF2C89713EFC0B2EF446AC0ECA7D237DD54A1AABA5BE`.
+- Angler's Bait: vanilla Luck icon, SHA-256 `6289A3A1C99042F5B98CC7F635AC1A4C1D313E88DE71667690452FB9095D0B18`.
+
+These placeholders are not final Roots & Remedies artwork and must be replaced when the project owner supplies dedicated effect icons.
+
 The project owner supplied the three finalized 16×16 Carrion Balm item textures for milestone 0.0.9. They are installed byte-for-byte as `carrion_balm.png`, `carrion_balm_2.png`, and `carrion_balm_1.png`. These item textures are final and must not be edited without authorization.
 
 Carrion Balm still needs an owner-supplied final 18×18 status-effect icon. During development, `textures/mob_effect/carrion_balm.png` is an unchanged copy of Minecraft 1.21.1's vanilla Invisibility icon (SHA-256 `F74509EEA6EAA42218D49CD7763197E6613F85AA74F6CDA597F7E8D9866330B5`). This placeholder is not final Roots & Remedies artwork.

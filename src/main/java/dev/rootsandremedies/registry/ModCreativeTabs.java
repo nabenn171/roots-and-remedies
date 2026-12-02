@@ -32,6 +32,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.WOLF_MUSK.get());
                         output.accept(ModItems.HOGLIN_REPELLENT.get());
                         output.accept(ModItems.SILVERFISH_REPELLENT.get());
+                        output.accept(ModItems.DIVERS_TONIC.get());
+                        output.accept(ModItems.ANGLERS_BAIT.get());
                     })
                     .build());
 

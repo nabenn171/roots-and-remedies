@@ -401,6 +401,56 @@ Fractional-cost policy: Medicinal Wrap exhausts saturation first. If fractional 
 - [ ] Repeat container, duration, invalid/interrupted-use, save/reload, and effect behavior checks on a dedicated server with two players and ordinary latency.
 - [ ] Run the final cross-mod compatibility, recipe-viewer, resource-pack, and publication checklist; do not publish until it passes.
 
+## 0.1.1 — Exploration and fishing preparations
+
+- [x] Preserve the completed 0.1.0 build in local Git checkpoint `02c857d` without staging unrelated workspace files.
+- [x] Add Diver's Tonic and Angler's Bait as stack-to-16, single-use persistent remedies using the shared application, exclusivity, refresh, milk/Cure-all removal, Creative, interruption, and container infrastructure.
+- [x] Implement Diver's Tonic as a 32-tick drink with a 1,800-tick effect and final glass-bottle return.
+- [x] Use NeoForge `LivingBreatheEvent` after vanilla Respiration/Oxygen Bonus calculation; alternate only positive-air consumption opportunities and leave refill, maximum air, depleted-air drowning cadence, damage, and HUD behavior unchanged.
+- [x] Implement Angler's Bait as a 20-tick brush application with a 1,800-tick effect and no returned container.
+- [x] Add a narrow `FishingHook.catchingFish` head/tail mixin that reduces a newly initialized owner-specific positive wait by 25% after Lure subtraction and never rescales an existing wait.
+- [x] Preserve fish approach, bite timing, rain/sky modifiers, open-water checks, rod durability, Luck of the Sea, loot, experience, and catch count.
+- [x] Add the two approved recipes and discovery advancements. Diver's Tonic uses a crafting-type shapeless serializer that suppresses only the incorporated honey bottle's normal glass-bottle remainder.
+- [x] Install both owner-supplied 16×16 item textures byte-for-byte and document temporary vanilla status-effect icons.
+- [x] Register both items/effects, creative-tab entries, localization, tooltips, conventional models, and persistent-remedy tag entries.
+- [x] Update development version and current documentation to 0.1.1 while preserving the previous fifteen preparations.
+- [ ] Complete the manual master gameplay checks below before comprehensive release validation.
+
+### 0.1.1 automated validation record
+
+| Validation | Result | Notes |
+| --- | --- | --- |
+| Local Git checkpoint | Passed | Commit `02c857d` preserves the completed v0.1.0 balancing build. |
+| Java 21 compilation | Passed | `compileJava` completed with Eclipse Temurin 21.0.13 against Minecraft 1.21.1 and NeoForge 21.1.267. |
+| NeoForge GameTests | Passed | All 7 required tests passed on 2026-12-01. New coverage verifies durations, stack limits, animations, containers, Creative/interruption/offhand behavior, exclusivity/refresh, milk and Cure-all removal, exact 50-of-100 eligible air consumption, no oxygen refill, ordinary depleted-air and surfacing parameters, pure fishing math, live `FishingHook` initialization with and without Lure, both recipes/yields, and no honey-bottle crafting remainder. Six retained tests cover the previous fifteen preparations. |
+| Resource, artwork, build, and runtime audit | Passed | Java 21 `clean build` generated `rootsandremedies-0.1.1.jar`; the development client loaded the mod resource pack and all texture atlases without matching model, texture, mixin, or client-loading errors; the dedicated server loaded 1,308 recipes and 1,417 advancements and reached `Done`; all 73 packaged JSON files parse; required classes/data/assets and 0.1.1 metadata are present; no GameTest class is packaged; and the supplied/project/JAR item-texture hashes match byte-for-byte. Both startup runs were intentionally stopped after validation. |
+| Manual underwater/fishing gameplay | Pending | Controlled event and live timer-initialization tests are not a substitute for a timed player dive, visible bubble HUD, natural fishing sequence, multiplayer, or recipe-book UI checks. |
+
+### 0.1.1 outstanding master gameplay checks
+
+- [ ] Time an unenchanted submerged player with and without Diver's Tonic; confirm approximately doubled positive-air duration, normal depletion to zero, ordinary drowning damage/cadence, and ordinary surfacing recovery.
+- [ ] Repeat Diver's Tonic checks with Respiration I–III, Water Breathing, Conduit Power, turtle shell, bubble columns, air pockets, Creative mode, effect expiry, and application while partially depleted.
+- [ ] Fish repeated natural cycles with and without Angler's Bait and with Lure I–III; verify shorter initial waits but unchanged approach/bite/reel timing, durability, catch count, loot distribution, open-water treasure restrictions, and post-expiry cycles.
+- [ ] Verify both items in main/offhand, interrupted use, larger stacks, full inventory, tooltips, status icons, sounds, recipe-book discovery, JEI presentation if installed, save/reload, and two-player dedicated-server play.
+- [ ] Replace both temporary status-effect icons when final owner artwork is supplied.
+
+## 0.1.2 — Angler's Bait balancing adjustment
+
+- [x] Increase Angler's Bait's reduction from 25% to 35%, retaining a positive rounded-up wait equal to 65% of the already-Lure-adjusted vanilla value.
+- [x] Preserve its 1,800-tick duration, ingredients, output count, brush animation, artwork, consumption behavior, remedy lifecycle, and once-per-new-wait application guard.
+- [x] Preserve vanilla rain/sky modifiers, approach timing, bite window, durability, Luck of the Sea, open-water checks, loot, experience, catch count, and reeling.
+- [x] Update localization, the authoritative design specification, README, tests, and development version without modifying Diver's Tonic or another preparation.
+
+### 0.1.2 validation record
+
+| Validation | Result | Notes |
+| --- | --- | --- |
+| Controlled calculation and live FishingHook comparisons | Passed | The actual private `FishingHook.catchingFish` initialization path produced identical-seed untreated→treated comparisons of 449→292 with no Lure, 336→219 with Lure I, 321→209 with Lure II, and 52→34 with Lure III. Every treated value is the rounded-up 65% result. A second invocation advanced only by vanilla per-tick logic, and a forced nonpositive vanilla value remained unchanged. |
+| NeoForge regression tests | Passed | All 7 required tests passed on 2026-12-01, including pure 35% calculation boundaries, live initialization across four Lure levels, once-only scaling, nonpositive handling, and the retained preparation regression suite. |
+| Java 21 compilation and clean build | Passed | `compileJava` and `clean build` completed with Eclipse Temurin 21.0.13 and produced `rootsandremedies-0.1.2.jar`. |
+| Packaged-JAR and artwork audit | Passed | The JAR reports version 0.1.2, contains the fishing helper and mixin, packages the 35% tooltip, and excludes GameTest classes. Angler's Bait and Diver's Tonic texture hashes remain byte-for-byte unchanged. |
+| Natural fishing gameplay | Pending | Repeat real fishing cycles to judge the stronger reduction against vanilla timing randomness. |
+
 ## 0.2.0 — Animal care
 
 - [x] Shepherd's Salve.
@@ -456,6 +506,9 @@ Fractional-cost policy: Medicinal Wrap exhausts saturation first. If fractional 
 - [x] Design conditional, per-player creature avoidance AI using one server-side vanilla avoidance goal per applicable creature plus persistent per-creature/player retaliation expiry data.
 - [x] Investigate hoglin brain-based avoidance behavior: use an owner-tracked `AVOID_TARGET` memory and existing AVOID activity, preserving `NEAREST_REPELLENT` and overriding only the piglin-specific adult stop predicate while the owner-tracked player target remains valid.
 - [x] Verify crafting remainder behavior for milk and honey containers; the standard shapeless recipe uses the vanilla milk bucket and honey bottle crafting remainders.
+- [x] Verify `LivingBreatheEvent` ordering and controls: NeoForge receives consumption after vanilla Oxygen Bonus/Respiration calculation and exposes consumption/refill independently.
+- [x] Inspect 1.21.1 fishing initialization: `FishingHook.catchingFish` generates 100–600 ticks, subtracts Lure, then applies rain/sky decrements on later ticks; no supported event exposes only this initialization.
+- [x] Prevent Diver's Tonic container duplication with a crafting-type shapeless recipe that suppresses only the incorporated honey bottle's normal remainder.
 - [ ] Verify JEI handling of partially consumed items.
 
 ## Known issues and blockers
@@ -468,6 +521,7 @@ Fractional-cost policy: Medicinal Wrap exhausts saturation first. If fractional 
 - Recipe-book presentation and crafting-grid remainders still require manual in-game verification.
 - Several creature remedies may require careful event-, goal-, or AI-level integration. Mixins are not approved by default.
 - Movement Salve's two required mixin classes target stable vanilla 1.21.1 methods but may conflict with mods that overwrite `Entity.makeStuckInBlock`, `Entity.getBlockSpeedFactor`, or `SlimeBlock.stepOn`. The injections are conditional and composable, but those paths should be included in future modpack compatibility testing.
+- Angler's Bait injects only at the head and tail of Minecraft 1.21.1's private `FishingHook.catchingFish` method. Mods that overwrite that method or replace the vanilla waiting-period state may conflict or bypass the reduction; the hook intentionally does not alter loot or later fishing phases.
 
 ## Outstanding test record
 
@@ -534,3 +588,5 @@ Milestone 0.0.11 adds Feline Musk and Wolf Musk through the shared multi-dose an
 Milestone 0.0.12 completes the fifteen approved base preparations. `HoglinAiMixin` injects at the head of `HoglinAi.updateActivity` to update an owner-tracked player `AVOID_TARGET`, using the Brain's existing visible-entity memory and seven-block distance rather than an additional world scan. It also makes `wantsToStopFleeing` return false only while that owner-tracked repellent target remains valid, because vanilla's adult stop rule is specifically based on piglin/hoglin group counts. The existing AVOID behavior supplies the actual away walk target and navigation. Native `NEAREST_REPELLENT`, non-owned avoid targets, breeding, group attack broadcast, and zombification are not replaced. The shared post-damage listener records a 300-tick exception for the attacked hoglin and player; on the next update only the owner-tracked avoidance memory is removed, permitting vanilla combat.
 
 Silverfish Repellent extends the existing `TargetingConditionsMixin` with a head check limited to a Silverfish attacker, protected player target, and positive-range conditions. This rejects ranged natural acquisition completely, rather than relying on Carrion Balm's two-block minimum visibility distance. Native target continuation does not call this path, and `HurtByTargetGoal` uses range `-1`, so retaliation and its direct ally-alert target assignment remain unchanged. Spawning, infested-block emergence/merging, friend wake-up, movement, and endermites are not modified. These mixins add no custom networking or global state. A mob still has one physical Brain/target state, so incompatible simultaneous multiplayer pressures resolve through ordinary nearest-visible and vanilla activity selection.
+
+Milestone 0.1.1 adds two ordinary persistent remedies through a shared single-use application class. Diver's Tonic uses NeoForge's `LivingBreatheEvent` after vanilla breathing and Respiration calculations, alternating only positive air-consumption opportunities while leaving maximum air, refill, depleted-air behavior, and drowning cadence untouched. Angler's Bait requires one narrow `FishingHook.catchingFish` mixin because NeoForge exposes no event for the initial wait assignment; it scales a newly initialized, already-Lure-adjusted positive wait once and leaves later weather, approach, bite, loot, durability, and open-water logic vanilla. Diver's Tonic uses a registered shapeless-recipe serializer solely to suppress the honey bottle's normal glass remainder because that container is incorporated into the tonic; other ingredient remainders retain vanilla behavior. No custom networking or global entity scan was added.

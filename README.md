@@ -4,7 +4,7 @@
 
 Roots & Remedies is a Vanilla+ NeoForge mod for Minecraft 1.21.1. It will add grounded medicinal treatments, environmental protection, creature repellents, and animal care using existing vanilla ingredients.
 
-This repository is currently at development version `0.1.0`. All fifteen approved base preparations are implemented: Hoglin Repellent, Silverfish Repellent, Feline Musk, Wolf Musk, Creeper Musk, Carrion Balm, Recovery Feed, Movement Salve, Ember Salve, Frost Salve, Shepherd's Salve, Herbal Antidote, Cure-all, Medicinal Wrap, and Wound Dressing.
+This repository is currently at development version `0.1.2`. All seventeen approved preparations are implemented: Diver's Tonic, Angler's Bait, Hoglin Repellent, Silverfish Repellent, Feline Musk, Wolf Musk, Creeper Musk, Carrion Balm, Recovery Feed, Movement Salve, Ember Salve, Frost Salve, Shepherd's Salve, Herbal Antidote, Cure-all, Medicinal Wrap, and Wound Dressing.
 
 ## Preparation architecture
 
@@ -23,6 +23,10 @@ Medicinal Wrap and Wound Dressing share one hidden `healing_treatment` mob effec
 Both healing preparations use Minecraft's built-in brush animation to provide continuous visual feedback while the use button must remain held. The established application durations and subtle completion sound remain unchanged.
 
 Persistent protective remedies use ordinary custom mob effects and are grouped by the `rootsandremedies:persistent_protective_remedies` mob-effect tag. `PersistentRemedyManager` removes a different tagged remedy before applying a new one; applying the same effect refreshes its duration at amplifier zero. Vanilla effects and the independent healing-treatment effect are left untouched. Vanilla effect serialization, expiry, death cleanup, and milk cures provide the lifecycle without custom networking or entity scans.
+
+Diver's Tonic uses NeoForge's `LivingBreatheEvent`, which receives the air-consumption amount after vanilla Respiration/Oxygen Bonus processing. While the player still has positive air, the tonic alternates eligible one-point consumption opportunities for a 50% reduction. It does not change maximum air, refill air, depleted-air drowning behavior, damage, or the vanilla bubble HUD. Its honey bottle is incorporated into the tonic through a crafting-compatible shapeless recipe serializer that suppresses only that bottle's usual remainder.
+
+Angler's Bait adjusts only a newly initialized positive `FishingHook` waiting period belonging to the protected player. A narrow server-side mixin records whether the wait was uninitialized at the start of `catchingFish` and applies a rounded 35% reduction at method exit, after vanilla has generated the wait and subtracted Lure. Approach timing, bite timing, rain/sky decrements, open-water state, Luck of the Sea, loot, experience, durability, and reeling are untouched.
 
 Carrion Balm is a three-dose persistent protective remedy. While active, eligible undead using vanilla ranged target conditions can initially detect the protected player only within 40% of their ordinary visibility-adjusted range. Eligibility is controlled by `rootsandremedies:carrion_balm_affected`; existing targets and retaliation continue normally, and unprotected players are unaffected.
 
