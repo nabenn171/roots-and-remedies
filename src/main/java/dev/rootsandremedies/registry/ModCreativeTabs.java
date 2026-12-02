@@ -34,6 +34,15 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SILVERFISH_REPELLENT.get());
                         output.accept(ModItems.DIVERS_TONIC.get());
                         output.accept(ModItems.ANGLERS_BAIT.get());
+                        output.accept(ModItems.MANUSCRIPT_RESTORATION.get());
+                        output.accept(ModItems.MANUSCRIPT_PURIFICATION.get());
+                        output.accept(ModItems.MANUSCRIPT_ADAPTATION.get());
+                        output.accept(ModItems.MANUSCRIPT_TEMPERANCE.get());
+                        output.accept(ModItems.MANUSCRIPT_UNDEAD.get());
+                        output.accept(ModItems.MANUSCRIPT_DETERRENCE.get());
+                        output.accept(ModItems.MANUSCRIPT_HUSBANDRY.get());
+                        output.accept(ModItems.MANUSCRIPT_WILDS.get());
+                        output.accept(ModItems.HERBALISTS_GUIDE.get());
                     })
                     .build());
 

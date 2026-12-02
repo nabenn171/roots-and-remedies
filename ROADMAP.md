@@ -451,12 +451,51 @@ Fractional-cost policy: Medicinal Wrap exhausts saturation first. If fractional 
 | Packaged-JAR and artwork audit | Passed | The JAR reports version 0.1.2, contains the fishing helper and mixin, packages the 35% tooltip, and excludes GameTest classes. Angler's Bait and Diver's Tonic texture hashes remain byte-for-byte unchanged. |
 | Natural fishing gameplay | Pending | Repeat real fishing cycles to judge the stronger reduction against vanilla timing randomness. |
 
-## 0.2.0 — Animal care
+## 0.2.0 — Herbal Knowledge
 
-- [x] Shepherd's Salve.
-- [x] Recovery Feed.
-- [x] Data-driven animal eligibility.
-- [ ] Multiplayer interaction testing.
+- [x] Register eight stack-16, non-craftable manuscripts and one stack-one Herbalist's Guide.
+- [x] Add the centralized, reusable eight-discipline mapping covering every one of the 17 preparations exactly once.
+- [x] Integrate all nine owner-supplied 16×16 transparent textures byte-for-byte with conventional item models.
+- [x] Add localized names, discipline descriptions, associated-preparation tooltips, creative-tab entries, and the shared manuscript tag.
+- [x] Add additive data-driven loot rules for all approved chest tables with mutually exclusive outcomes and a maximum of one manuscript.
+- [x] Replace the ordinary reward only on a successful 7% Wilds roll from `minecraft:archaeology/trail_ruins_rare`.
+- [x] Add the supported fixed-manuscript librarian fallback: approximately 25% actual expert availability, 5–8 emerald payment, four uses.
+- [x] Add one persistent 10% wandering-trader roll: 24 emeralds, uniformly random manuscript, one offer, one use, no restock.
+- [x] Add the shaped 3×3 Herbalist's Guide recipe and any-manuscript recipe-book unlock.
+- [x] Add A Little Knowledge, Folk Wisdom, Well Read, and Master Herbalist advancements using ordinary triggers.
+- [x] Record the approved future enhancement design without implementing it.
+- [x] Preserve Angler's Bait's 35% timer reduction and all existing preparation behavior.
+- [x] Update the development version to 0.2.0.
+
+### 0.2.0 validation record
+
+| Validation | Result | Notes |
+| --- | --- | --- |
+| Local checkpoint | Passed | Commit `1e7a6a8` preserves the complete v0.1.2 build and existing owner changes. |
+| Java 21 compilation | Passed | `compileJava` completed against Minecraft 1.21.1 and NeoForge 21.1.267. |
+| NeoForge GameTests | Passed | All 9 required tests passed on 2026-12-02. Two Herbal Knowledge tests cover registration, stack limits, all 17 unique associations, exact shaped crafting and no remainders, duplicate rejection, trade distributions, live loot generation, exclusion of an unapproved table, and the retained seven-preparation regression suite. |
+| Loot statistics | Passed | 100,000 actual generated-loot rolls were run for each of the 18 targeted table IDs. Every configured outcome was statistically consistent, no container produced more than one manuscript, ordinary rewards remained present, and rare trail-ruins archaeology returned one reward with Wilds observed at 7.00%. |
+| Data loading | Passed | 1,309 recipes and 1,422 advancements loaded after final correction, with no Roots & Remedies parse errors. |
+| Clean build and package audit | Passed | Java 21 `clean build` produced `rootsandremedies-0.2.0.jar`. The JAR reports 0.2.0, contains all nine textures/models plus recipe, tags, loot modifier, and advancements, and excludes development GameTests. All source JSON parses. |
+| Client and dedicated-server startup | Passed | The development client loaded the mod resource pack, audio, and texture atlases without a matching asset or client-loading error. The dedicated server loaded 1,309 recipes and 1,422 advancements and reached `Done` without client-only class errors; both validation runs were then stopped. |
+| Artwork integrity | Passed | Every supplied texture is 16×16 with transparency; owner source, installed resource, and packaged-JAR SHA-256 hashes match byte-for-byte. Existing preparation artwork was not changed. |
+| Manual gameplay | Pending | Real-world structure discovery, brushing persistence, recipe-book/JEI UI, trader save/reload/restocking, advancement toast/layout, tooltips, rendered artwork, and multiplayer remain on the master checklist. |
+
+### 0.2.0 acquisition implementation notes
+
+The exact chest IDs are `village/village_temple`, `simple_dungeon`, `woodland_mansion`, `igloo_chest`, `desert_pyramid`, `shipwreck_supply`, both `underwater_ruin_big` and `underwater_ruin_small`, `buried_treasure`, `ruined_portal`, `stronghold_library`, `ancient_city`, `abandoned_mineshaft`, `jungle_temple`, `pillager_outpost`, `village/village_butcher`, and `village/village_shepherd`, all beneath `minecraft:chests/`. Archaeology uses `minecraft:archaeology/trail_ruins_rare`.
+
+The probabilities live in the single global-loot-modifier JSON and are therefore datapack-adjustable. No new mixin was introduced. Librarian tag matching was not technically reliable because vanilla merchant costs require a specific item; the approved fixed-type fallback is used. The 10% wandering roll is attached after normal offer creation and marked in persistent entity data, preserving vanilla trades and preventing interface or reload rerolls.
+
+### 0.2.0 outstanding manual checks
+
+- [ ] Open naturally generated examples of every approved structure container and confirm ordinary loot plus at most one manuscript.
+- [ ] Brush rare trail-ruins suspicious gravel across save/reload and confirm exactly one persisted reward per block.
+- [ ] Level multiple librarians to Expert; verify fixed accepted manuscript, 5–8 emerald payout, four-use exhaustion, vanilla restocking, and save/reload persistence.
+- [ ] Spawn a large natural wandering-trader sample; verify no more than one manuscript offer, 24-emerald cost, one purchase, no restock, and persistence after reconnect/reload.
+- [ ] Verify guide recipe discovery from each of the eight manuscript types, shaped recipe-book/JEI display, shift-click consumption, and no remainders.
+- [ ] Earn all four advancements naturally and confirm Well Read retains criteria after manuscripts leave inventory and Master Herbalist requires crafting.
+- [ ] Inspect all nine models, names, and tooltips in inventory, hands, dropped form, creative tab, and on a dedicated multiplayer client.
 
 ## 0.3.0 — Environmental preparations
 

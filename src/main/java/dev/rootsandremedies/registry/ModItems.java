@@ -10,12 +10,16 @@ import dev.rootsandremedies.item.EmberSalveItem;
 import dev.rootsandremedies.item.DiversTonicItem;
 import dev.rootsandremedies.item.FrostSalveItem;
 import dev.rootsandremedies.item.HerbalAntidoteItem;
+import dev.rootsandremedies.item.HerbalistsGuideItem;
+import dev.rootsandremedies.item.ManuscriptItem;
 import dev.rootsandremedies.item.MedicinalWrapItem;
 import dev.rootsandremedies.item.MultiDosePreparationItem;
 import dev.rootsandremedies.item.MovementSalveItem;
 import dev.rootsandremedies.item.RecoveryFeedItem;
 import dev.rootsandremedies.item.ShepherdsSalveItem;
 import dev.rootsandremedies.item.WoundDressingItem;
+import dev.rootsandremedies.knowledge.ManuscriptDiscipline;
+import java.util.List;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -144,6 +148,46 @@ public final class ModItems {
             "anglers_bait",
             () -> new AnglersBaitItem(new Item.Properties().stacksTo(16).setNoRepair())
     );
+
+    public static final DeferredItem<ManuscriptItem> MANUSCRIPT_RESTORATION = manuscript(
+            "manuscript_restoration", ManuscriptDiscipline.RESTORATION);
+    public static final DeferredItem<ManuscriptItem> MANUSCRIPT_PURIFICATION = manuscript(
+            "manuscript_purification", ManuscriptDiscipline.PURIFICATION);
+    public static final DeferredItem<ManuscriptItem> MANUSCRIPT_ADAPTATION = manuscript(
+            "manuscript_adaptation", ManuscriptDiscipline.ADAPTATION);
+    public static final DeferredItem<ManuscriptItem> MANUSCRIPT_TEMPERANCE = manuscript(
+            "manuscript_temperance", ManuscriptDiscipline.TEMPERANCE);
+    public static final DeferredItem<ManuscriptItem> MANUSCRIPT_UNDEAD = manuscript(
+            "manuscript_undead", ManuscriptDiscipline.UNDEAD);
+    public static final DeferredItem<ManuscriptItem> MANUSCRIPT_DETERRENCE = manuscript(
+            "manuscript_deterrence", ManuscriptDiscipline.DETERRENCE);
+    public static final DeferredItem<ManuscriptItem> MANUSCRIPT_HUSBANDRY = manuscript(
+            "manuscript_husbandry", ManuscriptDiscipline.HUSBANDRY);
+    public static final DeferredItem<ManuscriptItem> MANUSCRIPT_WILDS = manuscript(
+            "manuscript_wilds", ManuscriptDiscipline.WILDS);
+
+    public static final DeferredItem<HerbalistsGuideItem> HERBALISTS_GUIDE = ITEMS.register(
+            "herbalists_guide",
+            () -> new HerbalistsGuideItem(new Item.Properties().stacksTo(1).setNoRepair())
+    );
+
+    private static DeferredItem<ManuscriptItem> manuscript(String id, ManuscriptDiscipline discipline) {
+        return ITEMS.register(id, () -> new ManuscriptItem(
+                new Item.Properties().stacksTo(16).setNoRepair(), discipline));
+    }
+
+    public static List<ManuscriptItem> manuscriptItems() {
+        return List.of(
+                MANUSCRIPT_RESTORATION.get(),
+                MANUSCRIPT_PURIFICATION.get(),
+                MANUSCRIPT_ADAPTATION.get(),
+                MANUSCRIPT_TEMPERANCE.get(),
+                MANUSCRIPT_UNDEAD.get(),
+                MANUSCRIPT_DETERRENCE.get(),
+                MANUSCRIPT_HUSBANDRY.get(),
+                MANUSCRIPT_WILDS.get()
+        );
+    }
 
     private ModItems() {
     }

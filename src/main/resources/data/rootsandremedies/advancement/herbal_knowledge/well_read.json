@@ -1,0 +1,23 @@
+{
+  "parent": "rootsandremedies:herbal_knowledge/folk_wisdom",
+  "display": {
+    "icon": { "id": "rootsandremedies:manuscript_restoration" },
+    "title": { "translate": "advancements.rootsandremedies.herbal_knowledge.well_read.title" },
+    "description": { "translate": "advancements.rootsandremedies.herbal_knowledge.well_read.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "restoration": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:manuscript_restoration" }] } },
+    "purification": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:manuscript_purification" }] } },
+    "adaptation": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:manuscript_adaptation" }] } },
+    "temperance": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:manuscript_temperance" }] } },
+    "undead": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:manuscript_undead" }] } },
+    "deterrence": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:manuscript_deterrence" }] } },
+    "husbandry": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:manuscript_husbandry" }] } },
+    "wilds": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:manuscript_wilds" }] } }
+  },
+  "requirements": [["restoration"], ["purification"], ["adaptation"], ["temperance"], ["undead"], ["deterrence"], ["husbandry"], ["wilds"]]
+}

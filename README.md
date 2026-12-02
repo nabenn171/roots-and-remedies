@@ -4,7 +4,17 @@
 
 Roots & Remedies is a Vanilla+ NeoForge mod for Minecraft 1.21.1. It will add grounded medicinal treatments, environmental protection, creature repellents, and animal care using existing vanilla ingredients.
 
-This repository is currently at development version `0.1.2`. All seventeen approved preparations are implemented: Diver's Tonic, Angler's Bait, Hoglin Repellent, Silverfish Repellent, Feline Musk, Wolf Musk, Creeper Musk, Carrion Balm, Recovery Feed, Movement Salve, Ember Salve, Frost Salve, Shepherd's Salve, Herbal Antidote, Cure-all, Medicinal Wrap, and Wound Dressing.
+This repository is currently at development version `0.2.0`. All seventeen approved preparations are implemented, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the craftable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a vanilla advancement branch.
+
+## Herbal Knowledge
+
+Each of the 17 preparations belongs to exactly one of eight manuscript disciplines through a centralized mapping intended for reuse by the future enhancement milestone. Manuscripts stack to 16, have no direct use behavior, and are obtained from specifically approved vanilla loot sources or rare trader offers. They are not craftable.
+
+One data-driven NeoForge global loot modifier adds at most one manuscript to approved chest loot while retaining ordinary loot. Shared-table outcomes are mutually exclusive. A successful 7% Wilds roll on the rare trail-ruins archaeology table replaces its ordinary reward. Probabilities and source mappings can be adjusted in `data/rootsandremedies/loot_modifiers/manuscript_loot.json` without changing Java.
+
+Expert librarians have a supported NeoForge trade listing which produces an actual manuscript-purchase offer for approximately 25% of newly generated experts. Vanilla merchant costs cannot match a shared item tag without invasive changes, so each offer chooses one fixed manuscript type and pays 5–8 emeralds for it, up to four uses. Newly generated wandering traders independently roll once for a 10% chance to append one 24-emerald manuscript sale; the persistent roll marker and ordinary merchant-offer serialization prevent rerolling on reopen or reload.
+
+The Herbalist's Guide uses a standard shaped 3×3 recipe containing all eight distinct manuscripts around a vanilla book. Four ordinary advancements track obtaining a preparation, finding any manuscript, separately discovering all eight, and actually crafting the guide. No enhancement recipes or guide interface exist in 0.2.0.
 
 ## Preparation architecture
 

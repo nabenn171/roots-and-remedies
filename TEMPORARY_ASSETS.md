@@ -32,6 +32,20 @@ Dedicated 18×18 status-effect icons for these three environmental salves remain
 
 These placeholders are not final Roots & Remedies artwork and must be replaced when the project owner supplies dedicated effect icons.
 
+The project owner supplied nine finalized 16×16 transparent Herbal Knowledge item textures for milestone 0.2.0. They are installed byte-for-byte and are not temporary:
+
+- `herbalists_guide.png`: `E94109542F8526DF35BC2504BD866CE51922395E706F1EA921DBB3E836E8DF42`
+- `manuscript_restoration.png`: `1B6D540828B59FF3044922E52F84998493FC2F3CFF2C17A5A49ECF02FF873799`
+- `manuscript_purification.png`: `C80E4D570D7C3A0D2D77BF7D77FBF1EA4641D510282604CD9899B5D4B49D9394`
+- `manuscript_adaptation.png`: `5A317DB22F007CB4DE14869A1BC6C379278C6AB0A57EE5F050060DA506FF3FD7`
+- `manuscript_temperance.png`: `2843A7815B6BCED1A4628B20338F9E0F03AAE8AF02D7F60745D40619C5F367D3`
+- `manuscript_undead.png`: `BF245DB5A41BCC9E7A59BBC3AB3CB89C928452B3B47367B555DD34D5F6C22887`
+- `manuscript_deterrence.png`: `4694916067F395C510A0393CB4E0ABC62F8CC592E3459B92EA1B1E018DD057C0`
+- `manuscript_husbandry.png`: `8A0E781FE78DB877D125016E1C25D0411540961D0900D4D78A123A741C831FA9`
+- `manuscript_wilds.png`: `5C28C62AC52FCBA5DF308C9533EF006E7B72CF45C128CD4B79935CB1E5A0B0F0`
+
+The owner source files, installed resources, and packaged assets must retain these hashes unless explicit replacements are supplied. No enhanced-preparation artwork was created.
+
 The project owner supplied finalized 16×16 item textures for Diver's Tonic and Angler's Bait in milestone 0.1.1. They are installed byte-for-byte as `textures/item/divers_tonic.png` (SHA-256 `2FF2B367EB33007DC96052BDB736F58D0980B16684CCACC8A04418666F0F40B5`) and `textures/item/anglers_bait.png` (SHA-256 `09CA3E6E78CF59587DC3C6C0407B58804C598FC94BFABD7C412A50A3F106D156`). These item textures are final and must not be edited without authorization.
 
 Dedicated 18×18 status-effect icons for both preparations remain outstanding. Development builds use unchanged Minecraft 1.21.1 icons as explicit temporary placeholders:

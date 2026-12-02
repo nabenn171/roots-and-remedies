@@ -38,7 +38,7 @@ The mod rewards collecting overlooked vanilla resources, exploring different env
 
 ## Initial content roster
 
-All recipes are shapeless crafting-table recipes. Unless stated otherwise, each listed ingredient is required in a quantity of one.
+All preparation recipes are shapeless crafting-table recipes. Unless stated otherwise, each listed ingredient is required in a quantity of one. The Herbalist's Guide is the explicitly approved shaped-recipe exception.
 
 | Item | Ingredients | Crafting yield | Consumption |
 |---|---|---:|---|
@@ -328,7 +328,7 @@ Movement Salve, Ember Salve, and Frost Salve are single-use preparations that st
 ## Crafting and discovery
 
 - Use the vanilla crafting table only.
-- All recipes are shapeless.
+- All preparation recipes are shapeless; the Herbalist's Guide uses its approved shaped 3×3 arrangement.
 - Recipes unlock when a relevant ingredient is acquired.
 - Support the vanilla recipe book.
 - All recipes must appear correctly in JEI, while JEI remains optional at runtime.
@@ -351,6 +351,53 @@ Multi-dose texture names:
 Single-use texture names use `item_name.png`.
 
 Planned assets comprise 24 multi-dose item textures, 7 single-use item textures, 31 total item textures, additional persistent-effect icons, potential healing-effect icons, and later project branding assets.
+
+## Herbal Knowledge — implemented in 0.2.0
+
+Eight non-craftable manuscripts form an exploration-based collection layer. Every manuscript stacks to 16, has no direct use action, belongs to `rootsandremedies:manuscripts`, and displays its discipline plus associated preparation names. `ManuscriptDiscipline` is the authoritative one-to-many association and covers each of the 17 preparations exactly once:
+
+| Discipline | Preparations |
+| --- | --- |
+| Restoration | Cure-all, Medicinal Wrap, Wound Dressing |
+| Purification | Herbal Antidote, Recovery Feed |
+| Adaptation | Movement Salve, Diver's Tonic |
+| Temperance | Ember Salve, Frost Salve |
+| Undead | Carrion Balm, Wolf Musk |
+| Deterrence | Creeper Musk, Feline Musk, Silverfish Repellent |
+| Husbandry | Shepherd's Salve |
+| Wilds | Angler's Bait, Hoglin Repellent |
+
+Approved chest distribution uses one additive, data-driven NeoForge global loot modifier. It targets `minecraft:chests/village/village_temple`, `simple_dungeon`, `woodland_mansion`, `igloo_chest`, `desert_pyramid`, `shipwreck_supply`, `underwater_ruin_big`, `underwater_ruin_small`, `buried_treasure`, `ruined_portal`, `stronghold_library`, `ancient_city`, `abandoned_mineshaft`, `jungle_temple`, `pillager_outpost`, `village/village_butcher`, and `village/village_shepherd`. Each container receives at most one quantity-one manuscript, shared outcomes are mutually exclusive, and ordinary loot remains intact. The rare archaeology target is `minecraft:archaeology/trail_ruins_rare`; only a successful 7% Wilds outcome clears and replaces that generated reward. The complete probabilities are stored in `data/rootsandremedies/loot_modifiers/manuscript_loot.json` for datapack adjustment.
+
+Expert librarian integration uses NeoForge's villager-trade event. Vanilla `ItemCost` requires a fixed item and cannot accept an item tag, so the approved safe fallback is used: a generated offer chooses one of the eight manuscript types, fixed for that offer, and pays a fixed 5–8 emeralds for up to four uses. The conditional listing produces approximately 25% actual offer availability under the vanilla expert librarian selection process. Wandering traders roll exactly once when first joining a server: 10% receive one additional sale of a uniformly selected manuscript for 24 emeralds, one use, no restock. A persistent entity marker prevents rerolls, and vanilla offer serialization preserves the result. Ordinary trades are not replaced. No custom networking, merchant interface, mixin, profession, or currency is introduced.
+
+The stack-one Herbalist's Guide is crafted in a shaped 3×3 grid: Restoration/Purification/Adaptation, Temperance/Book/Undead, Deterrence/Husbandry/Wilds. All nine ingredients are consumed and no remainder is produced. The recipe unlocks on obtaining any manuscript. Its item has no direct use or custom interface in 0.2.0.
+
+The vanilla advancement branch is A Little Knowledge (obtain any base preparation), Folk Wisdom (obtain any manuscript), Well Read (eight independently persistent manuscript criteria), and Master Herbalist (the `recipe_crafted` trigger for the guide). These add no separate progression currency or interface.
+
+### Approved future enhancement design — implement in 0.3.0, not 0.2.0
+
+| Preparation | Base | Enhanced |
+| --- | --- | --- |
+| Cure-all | 1 heart + cleansing | 1.5 hearts + cleansing |
+| Medicinal Wrap | 3 hearts over 3 seconds; 3 food points | 3 hearts over 2 seconds; 2 food points |
+| Wound Dressing | 2 hearts over 10 seconds | 3 hearts over 10 seconds |
+| Herbal Antidote | 45 seconds per dose | 60 seconds per dose |
+| Recovery Feed | Removes harmful effects | Removes harmful effects and restores 2 hearts |
+| Movement Salve | 120 seconds | 180 seconds |
+| Diver's Tonic | 90 seconds | 150 seconds |
+| Ember Salve | 90 seconds | 150 seconds |
+| Frost Salve | 150 seconds | 210 seconds |
+| Carrion Balm | 45 seconds per dose | 60 seconds per dose |
+| Wolf Musk | 30 seconds per dose | 45 seconds per dose |
+| Creeper Musk | 45 seconds per dose | 60 seconds per dose |
+| Feline Musk | 30 seconds per dose | 45 seconds per dose |
+| Silverfish Repellent | 60 seconds per dose | 90 seconds per dose |
+| Shepherd's Salve | 50% maximum health | 75% maximum health |
+| Angler's Bait | 90 seconds | 135 seconds |
+| Hoglin Repellent | 45 seconds per dose | 60 seconds per dose |
+
+The approved base Medicinal Wrap change from two to three seconds accompanies 0.3.0. One full base preparation plus its matching manuscript produces one enhanced preparation; the guide substitutes universally. The knowledge item is returned. Only full multi-dose preparations qualify, enhancements cannot be repeated, and base/enhanced stacks remain distinct. Doses, containers, and unlisted effect strengths stay unchanged. Base and enhanced protective remedies share exclusivity. Enhanced items reuse current sprites; the preferred presentation is a feasible custom golden glint/name with improved statistics styled green, subject to technical investigation.
 
 ## Planned technical architecture
 
