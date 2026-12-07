@@ -2,6 +2,7 @@ package dev.rootsandremedies.registry;
 
 import dev.rootsandremedies.RootsAndRemedies;
 import dev.rootsandremedies.recipe.ContainedShapelessRecipe;
+import dev.rootsandremedies.recipe.EnhancementRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.bus.api.IEventBus;
@@ -14,6 +15,9 @@ public final class ModRecipeSerializers {
 
     public static final DeferredHolder<RecipeSerializer<?>, ContainedShapelessRecipe.Serializer> CONTAINED_SHAPELESS =
             SERIALIZERS.register("contained_shapeless", ContainedShapelessRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeSerializer<?>, EnhancementRecipe.Serializer> ENHANCEMENT =
+            SERIALIZERS.register("enhancement", EnhancementRecipe.Serializer::new);
 
     private ModRecipeSerializers() {
     }

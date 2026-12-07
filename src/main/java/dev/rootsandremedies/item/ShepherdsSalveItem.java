@@ -1,5 +1,7 @@
 package dev.rootsandremedies.item;
 
+import dev.rootsandremedies.enhancement.EnhancementHelper;
+import dev.rootsandremedies.enhancement.PreparationValues;
 import dev.rootsandremedies.registry.ModTags;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -16,23 +18,24 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 
 public final class ShepherdsSalveItem extends EntityTargetedPreparationItem {
-    private static final float MAX_HEALTH_FRACTION = 0.5F;
-
     public ShepherdsSalveItem(Properties properties) {
         super(properties);
     }
 
     @Override
-    protected boolean canApply(Player player, LivingEntity target) {
+    protected boolean canApply(ItemStack stack, Player player, LivingEntity target) {
         return target.isAlive()
                 && target.getType().is(ModTags.HEALABLE_ANIMALS)
                 && target.getHealth() < target.getMaxHealth();
     }
 
     @Override
-    protected boolean applyTreatment(Player player, LivingEntity target) {
+    protected boolean applyTreatment(ItemStack stack, Player player, LivingEntity target) {
         float healthBefore = target.getHealth();
-        target.heal(target.getMaxHealth() * MAX_HEALTH_FRACTION);
+        float fraction = EnhancementHelper.isEnhanced(stack)
+                ? PreparationValues.SHEPHERDS_ENHANCED_HEAL_FRACTION
+                : PreparationValues.SHEPHERDS_BASE_HEAL_FRACTION;
+        target.heal(target.getMaxHealth() * fraction);
         if (target.getHealth() <= healthBefore) {
             return false;
         }
@@ -70,9 +73,13 @@ public final class ShepherdsSalveItem extends EntityTargetedPreparationItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.rootsandremedies.shepherds_salve.heals")
-                .withStyle(ChatFormatting.GRAY));
+        int percent = (int) ((EnhancementHelper.isEnhanced(stack)
+                ? PreparationValues.SHEPHERDS_ENHANCED_HEAL_FRACTION
+                : PreparationValues.SHEPHERDS_BASE_HEAL_FRACTION) * 100);
+        tooltip.add(EnhancementHelper.statistic(stack,
+                Component.translatable("tooltip.rootsandremedies.shepherds_salve.heals_value", percent)));
         tooltip.add(Component.translatable("tooltip.rootsandremedies.shepherds_salve.use")
                 .withStyle(ChatFormatting.YELLOW));
+        EnhancementHelper.appendRefinement(stack, tooltip);
     }
 }

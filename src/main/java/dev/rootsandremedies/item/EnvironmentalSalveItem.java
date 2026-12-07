@@ -1,6 +1,7 @@
 package dev.rootsandremedies.item;
 
 import dev.rootsandremedies.effect.PersistentRemedyManager;
+import dev.rootsandremedies.enhancement.EnhancementHelper;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -18,7 +19,8 @@ public abstract class EnvironmentalSalveItem extends SingleUsePreparationItem {
     public static final int APPLICATION_DURATION_TICKS = 20;
 
     private final Holder<MobEffect> remedy;
-    private final int effectDurationTicks;
+    private final int baseEffectDurationTicks;
+    private final int enhancedEffectDurationTicks;
     private final String descriptionKey;
     private final String limitationKey;
     private final String durationKey;
@@ -26,27 +28,30 @@ public abstract class EnvironmentalSalveItem extends SingleUsePreparationItem {
     protected EnvironmentalSalveItem(
             Properties properties,
             Holder<MobEffect> remedy,
-            int effectDurationTicks,
+            int baseEffectDurationTicks,
+            int enhancedEffectDurationTicks,
             String descriptionKey,
             String limitationKey,
             String durationKey
     ) {
         super(properties, APPLICATION_DURATION_TICKS, UseAnim.BRUSH);
         this.remedy = remedy;
-        this.effectDurationTicks = effectDurationTicks;
+        this.baseEffectDurationTicks = baseEffectDurationTicks;
+        this.enhancedEffectDurationTicks = enhancedEffectDurationTicks;
         this.descriptionKey = descriptionKey;
         this.limitationKey = limitationKey;
         this.durationKey = durationKey;
     }
 
     @Override
-    protected final boolean canApply(Player player) {
+    protected final boolean canApply(ItemStack stack, Player player) {
         return true;
     }
 
     @Override
-    protected final boolean applyTreatment(Player player) {
-        PersistentRemedyManager.apply(player, remedy, effectDurationTicks);
+    protected final boolean applyTreatment(ItemStack stack, Player player) {
+        PersistentRemedyManager.apply(player, remedy, EnhancementHelper.isEnhanced(stack)
+                ? enhancedEffectDurationTicks : baseEffectDurationTicks);
         player.level().playSound(
                 null,
                 player.getX(),
@@ -71,6 +76,6 @@ public abstract class EnvironmentalSalveItem extends SingleUsePreparationItem {
         if (limitationKey != null) {
             tooltip.add(Component.translatable(limitationKey).withStyle(ChatFormatting.YELLOW));
         }
-        tooltip.add(Component.translatable(durationKey).withStyle(ChatFormatting.GRAY));
+        tooltip.add(EnhancementHelper.duration(stack, baseEffectDurationTicks, enhancedEffectDurationTicks));
     }
 }

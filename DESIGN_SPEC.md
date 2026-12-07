@@ -352,7 +352,7 @@ Single-use texture names use `item_name.png`.
 
 Planned assets comprise 24 multi-dose item textures, 7 single-use item textures, 31 total item textures, additional persistent-effect icons, potential healing-effect icons, and later project branding assets.
 
-## Herbal Knowledge — implemented in 0.2.0
+## Herbal Knowledge and enhanced preparations — implemented through 0.3.0
 
 Eight non-craftable manuscripts form an exploration-based collection layer. Every manuscript stacks to 16, has no direct use action, belongs to `rootsandremedies:manuscripts`, and displays its discipline plus associated preparation names. `ManuscriptDiscipline` is the authoritative one-to-many association and covers each of the 17 preparations exactly once:
 
@@ -371,11 +371,11 @@ Approved chest distribution uses one additive, data-driven NeoForge global loot 
 
 Expert librarian integration uses NeoForge's villager-trade event. Vanilla `ItemCost` requires a fixed item and cannot accept an item tag, so the approved safe fallback is used: a generated offer chooses one of the eight manuscript types, fixed for that offer, and pays a fixed 5–8 emeralds for up to four uses. The conditional listing produces approximately 25% actual offer availability under the vanilla expert librarian selection process. Wandering traders roll exactly once when first joining a server: 10% receive one additional sale of a uniformly selected manuscript for 24 emeralds, one use, no restock. A persistent entity marker prevents rerolls, and vanilla offer serialization preserves the result. Ordinary trades are not replaced. No custom networking, merchant interface, mixin, profession, or currency is introduced.
 
-The stack-one Herbalist's Guide is crafted in a shaped 3×3 grid: Restoration/Purification/Adaptation, Temperance/Book/Undead, Deterrence/Husbandry/Wilds. All nine ingredients are consumed and no remainder is produced. The recipe unlocks on obtaining any manuscript. Its item has no direct use or custom interface in 0.2.0.
+The stack-one Herbalist's Guide is crafted in a shaped 3×3 grid: Restoration/Purification/Adaptation, Temperance/Book/Undead, Deterrence/Husbandry/Wilds. All nine ingredients are consumed and no remainder is produced. The recipe unlocks on obtaining any manuscript. Its item has no direct use or custom interface.
 
 The vanilla advancement branch is A Little Knowledge (obtain any base preparation), Folk Wisdom (obtain any manuscript), Well Read (eight independently persistent manuscript criteria), and Master Herbalist (the `recipe_crafted` trigger for the guide). These add no separate progression currency or interface.
 
-### Approved future enhancement design — implement in 0.3.0, not 0.2.0
+### Enhanced preparation design — implemented in 0.3.0
 
 | Preparation | Base | Enhanced |
 | --- | --- | --- |
@@ -397,7 +397,17 @@ The vanilla advancement branch is A Little Knowledge (obtain any base preparatio
 | Angler's Bait | 90 seconds | 135 seconds |
 | Hoglin Repellent | 45 seconds per dose | 60 seconds per dose |
 
-The approved base Medicinal Wrap change from two to three seconds accompanies 0.3.0. One full base preparation plus its matching manuscript produces one enhanced preparation; the guide substitutes universally. The knowledge item is returned. Only full multi-dose preparations qualify, enhancements cannot be repeated, and base/enhanced stacks remain distinct. Doses, containers, and unlisted effect strengths stay unchanged. Base and enhanced protective remedies share exclusivity. Enhanced items reuse current sprites; the preferred presentation is a feasible custom golden glint/name with improved statistics styled green, subject to technical investigation.
+The approved base Medicinal Wrap change from two to three seconds accompanies 0.3.0. One full base preparation plus its matching manuscript produces one enhanced preparation; the guide substitutes universally. The knowledge item is returned. Only full multi-dose preparations qualify, enhancements cannot be repeated, and base/enhanced stacks remain distinct. Doses, containers, and unlisted effect strengths stay unchanged. Base and enhanced protective remedies share exclusivity.
+
+Enhanced state is a persistent and network-synchronized Boolean item data component. This avoids 17 duplicate registrations and behavior classes while preserving item models and dose components. It also naturally prevents base/enhanced stacking. Approved numerical differences are centralized in `PreparationValues`; gameplay and tooltips read the same enhanced component. Partial multi-dose use copies all components before decrementing the dose, so enhanced identity survives 3→2→1. Final use returns the same ordinary bowl or bottle as the base item.
+
+Enhancement uses a narrowly scoped shapeless recipe serializer because an ordinary ingredient predicate cannot reject partial-dose or already enhanced stacks. It accepts exactly one eligible base preparation and either the matching manuscript or guide, creates one full enhanced result, and returns exactly one knowledge item in that crafting slot. The guide assembly recipe remains separate and consumes its nine ingredients. Recipe discovery is granted by the matching manuscript or universally by the guide. Vanilla recipe-book representation is retained; JEI remains optional and its live presentation is not claimed without manual validation.
+
+Enhanced items reuse every owner-supplied sprite and dose-state model. Presentation uses a golden localized name, green styling only on the improved statistic, a gold refinement line, and vanilla's animated enchantment glint. A per-item gold recolor was not added because Minecraft's shared glint render types would require invasive client rendering hooks or risk recoloring unrelated enchanted items. No custom tooltip border is used.
+
+Rare natural discovery is integrated into the same ordered loot modifier as manuscripts. A preparation roll occurs only after all manuscript outcomes fail, guaranteeing at most one Roots & Remedies reward without depending on modifier ordering. Conditional chances and uniform eligible lists are datapack-controlled. The resulting total preparation probabilities are: village temple 3.4% (1.7% each); village shepherd 3.4% (1.7% each); simple dungeon 3.9% (1.3% each); abandoned mineshaft 3.6% (1.8% each); shipwreck supply 4.0% (2.0% each); igloo 2.75%; ruined portal 3.68%; pillager outpost 2.55% (1.275% each); jungle temple 2.8% (1.4% each); woodland mansion 3.0% (1.5% each); and bastion hoglin stable 4.0%. Generated preparations are ordinary, quantity one, and use default full-dose components.
+
+`A Better Remedy` uses 17 alternative `recipe_crafted` criteria so any real enhancement craft qualifies. `Master of the Craft` has 17 separately required persistent crafting criteria, one per preparation. Merely receiving an enhanced stack does not satisfy either advancement.
 
 ## Planned technical architecture
 

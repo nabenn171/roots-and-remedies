@@ -44,7 +44,7 @@ The project owner supplied nine finalized 16×16 transparent Herbal Knowledge it
 - `manuscript_husbandry.png`: `8A0E781FE78DB877D125016E1C25D0411540961D0900D4D78A123A741C831FA9`
 - `manuscript_wilds.png`: `5C28C62AC52FCBA5DF308C9533EF006E7B72CF45C128CD4B79935CB1E5A0B0F0`
 
-The owner source files, installed resources, and packaged assets must retain these hashes unless explicit replacements are supplied. No enhanced-preparation artwork was created.
+The owner source files, installed resources, and packaged assets must retain these hashes unless explicit replacements are supplied. Milestone 0.3.0 creates no enhanced-preparation artwork: enhanced variants deliberately reuse every existing base and dose-sensitive texture unchanged, with presentation supplied by item-component state, text styling, and the standard vanilla glint.
 
 The project owner supplied finalized 16×16 item textures for Diver's Tonic and Angler's Bait in milestone 0.1.1. They are installed byte-for-byte as `textures/item/divers_tonic.png` (SHA-256 `2FF2B367EB33007DC96052BDB736F58D0980B16684CCACC8A04418666F0F40B5`) and `textures/item/anglers_bait.png` (SHA-256 `09CA3E6E78CF59587DC3C6C0407B58804C598FC94BFABD7C412A50A3F106D156`). These item textures are final and must not be edited without authorization.
 

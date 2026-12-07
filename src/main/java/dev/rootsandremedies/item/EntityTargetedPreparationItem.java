@@ -1,5 +1,7 @@
 package dev.rootsandremedies.item;
 
+import dev.rootsandremedies.enhancement.EnhancementHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -13,7 +15,8 @@ public abstract class EntityTargetedPreparationItem extends Item {
     }
 
     public final boolean tryApply(Player player, LivingEntity target, InteractionHand hand) {
-        if (!canApply(player, target)) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!canApply(stack, player, target)) {
             return false;
         }
 
@@ -21,7 +24,7 @@ public abstract class EntityTargetedPreparationItem extends Item {
             return true;
         }
 
-        if (!applyTreatment(player, target)) {
+        if (!applyTreatment(stack, player, target)) {
             return false;
         }
 
@@ -29,9 +32,20 @@ public abstract class EntityTargetedPreparationItem extends Item {
         return true;
     }
 
-    protected abstract boolean canApply(Player player, LivingEntity target);
+    @Override
+    public Component getName(ItemStack stack) {
+        Component baseName = super.getName(stack);
+        return EnhancementHelper.isEnhanced(stack) ? EnhancementHelper.enhancedName(baseName) : baseName;
+    }
 
-    protected abstract boolean applyTreatment(Player player, LivingEntity target);
+    @Override
+    public boolean isFoil(ItemStack stack) {
+        return EnhancementHelper.isEnhanced(stack) || super.isFoil(stack);
+    }
+
+    protected abstract boolean canApply(ItemStack stack, Player player, LivingEntity target);
+
+    protected abstract boolean applyTreatment(ItemStack stack, Player player, LivingEntity target);
 
     protected abstract void finishSuccessfulApplication(Player player, InteractionHand hand);
 

@@ -1,6 +1,7 @@
 package dev.rootsandremedies.registry;
 
 import dev.rootsandremedies.RootsAndRemedies;
+import dev.rootsandremedies.enhancement.EnhancementHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -43,6 +44,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.MANUSCRIPT_HUSBANDRY.get());
                         output.accept(ModItems.MANUSCRIPT_WILDS.get());
                         output.accept(ModItems.HERBALISTS_GUIDE.get());
+                        ModItems.basePreparationItems().forEach(item -> output.accept(EnhancementHelper.enhancedStack(item)));
                     })
                     .build());
 

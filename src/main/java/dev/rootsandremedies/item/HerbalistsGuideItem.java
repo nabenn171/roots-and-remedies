@@ -14,9 +14,11 @@ public final class HerbalistsGuideItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.rootsandremedies.herbalists_guide.complete")
+        tooltip.add(Component.translatable("tooltip.rootsandremedies.herbalists_guide.enhances")
                 .withStyle(ChatFormatting.DARK_GREEN));
-        tooltip.add(Component.translatable("tooltip.rootsandremedies.herbalists_guide.future")
-                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.rootsandremedies.knowledge.reusable")
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("tooltip.rootsandremedies.knowledge.optional")
+                .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

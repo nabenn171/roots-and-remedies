@@ -1,5 +1,7 @@
 package dev.rootsandremedies.item;
 
+import dev.rootsandremedies.enhancement.EnhancementHelper;
+import dev.rootsandremedies.enhancement.PreparationValues;
 import dev.rootsandremedies.registry.ModTags;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -25,14 +27,14 @@ public final class RecoveryFeedItem extends EntityTargetedPreparationItem {
     }
 
     @Override
-    protected boolean canApply(Player player, LivingEntity target) {
+    protected boolean canApply(ItemStack stack, Player player, LivingEntity target) {
         return target.isAlive()
                 && target.getType().is(ModTags.HEALABLE_ANIMALS)
                 && target.getActiveEffects().stream().anyMatch(RecoveryFeedItem::isHarmful);
     }
 
     @Override
-    protected boolean applyTreatment(Player player, LivingEntity target) {
+    protected boolean applyTreatment(ItemStack stack, Player player, LivingEntity target) {
         List<Holder<MobEffect>> harmfulEffects = target.getActiveEffects().stream()
                 .filter(RecoveryFeedItem::isHarmful)
                 .map(MobEffectInstance::getEffect)
@@ -46,6 +48,10 @@ public final class RecoveryFeedItem extends EntityTargetedPreparationItem {
 
         if (!removedAny) {
             return false;
+        }
+
+        if (EnhancementHelper.isEnhanced(stack) && target.getHealth() < target.getMaxHealth()) {
+            target.heal(PreparationValues.RECOVERY_FEED_ENHANCED_HEAL);
         }
 
         target.level().playSound(
@@ -87,7 +93,12 @@ public final class RecoveryFeedItem extends EntityTargetedPreparationItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.rootsandremedies.recovery_feed.cleanses")
                 .withStyle(ChatFormatting.GRAY));
+        if (EnhancementHelper.isEnhanced(stack)) {
+            tooltip.add(EnhancementHelper.statistic(stack,
+                    Component.translatable("tooltip.rootsandremedies.recovery_feed.heals_value", 4)));
+        }
         tooltip.add(Component.translatable("tooltip.rootsandremedies.recovery_feed.use")
                 .withStyle(ChatFormatting.YELLOW));
+        EnhancementHelper.appendRefinement(stack, tooltip);
     }
 }

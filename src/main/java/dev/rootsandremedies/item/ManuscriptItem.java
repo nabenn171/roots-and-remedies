@@ -31,5 +31,12 @@ public final class ManuscriptItem extends Item {
         for (Component preparationName : discipline.preparationNames()) {
             tooltip.add(Component.literal("• ").append(preparationName).withStyle(ChatFormatting.GRAY));
         }
+        tooltip.add(Component.empty());
+        tooltip.add(Component.translatable("tooltip.rootsandremedies.manuscript.combine")
+                .withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.translatable("tooltip.rootsandremedies.knowledge.reusable")
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("tooltip.rootsandremedies.knowledge.optional")
+                .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

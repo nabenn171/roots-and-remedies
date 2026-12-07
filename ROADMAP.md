@@ -497,7 +497,52 @@ The probabilities live in the single global-loot-modifier JSON and are therefore
 - [ ] Earn all four advancements naturally and confirm Well Read retains criteria after manuscripts leave inventory and Master Herbalist requires crafting.
 - [ ] Inspect all nine models, names, and tooltips in inventory, hands, dropped form, creative tab, and on a dedicated multiplayer client.
 
-## 0.3.0 — Environmental preparations
+## 0.3.0 — Enhanced Preparations
+
+- [x] Preserve the complete v0.2.0 working state in local checkpoint `a38d632` before implementation.
+- [x] Add persistent, network-synchronized enhanced item state for all 17 preparations without duplicate item registrations.
+- [x] Centralize every approved base/enhanced numerical value and implement the approved three-second base Medicinal Wrap schedule.
+- [x] Preserve dose counts, dose-state models, containers, application behavior, Creative behavior, targeting restrictions, persistent-remedy exclusivity, and existing potency.
+- [x] Add 17 component-aware shapeless enhancement recipes using the centralized manuscript disciplines and universal guide substitution.
+- [x] Reject partial multi-dose, already enhanced, wrong-manuscript, and extra-ingredient inputs; return one reusable knowledge item per craft.
+- [x] Add matching manuscript/guide recipe discovery, A Better Remedy, and Master of the Craft.
+- [x] Update all manuscript and guide descriptions and enhanced preparation names/tooltips.
+- [x] Reuse all existing artwork and dose-sensitive models; use the compatible vanilla glint fallback with golden names and green improved statistics.
+- [x] Add ordered, datapack-adjustable conditional base-preparation loot to the eleven approved vanilla chest sources.
+- [x] Update the development version and documentation to 0.3.0.
+
+### 0.3.0 implementation and validation record
+
+| Validation | Result | Notes |
+| --- | --- | --- |
+| Local checkpoint | Passed | Commit `a38d632` preserves the complete v0.2.0 working build and existing project changes. |
+| Java 21 compilation | Passed | `compileJava` completed against Minecraft 1.21.1 and NeoForge 21.1.267. |
+| Enhancement recipes | Passed | Loaded-recipe tests exercised all 17 matching-manuscript and all 17 guide combinations (34 successes), full three-dose outputs, reusable single/stacked knowledge remainders, component-distinct results, and rejection of wrong manuscripts, partial containers, enhanced inputs, and extra ingredients. |
+| Enhanced gameplay values | Passed | Actual completion paths verify Cure-all 3 HP and enhanced-state dose retention; the real healing-effect tick scheduler verifies base Wrap 6 HP/60 ticks/3 reserve, enhanced Wrap 6 HP/40 ticks/2 reserve, and enhanced Dressing 6 HP/200 ticks. Entity interactions verify enhanced Shepherd's Salve 75% maximum-health healing and enhanced Recovery Feed harmful-effect removal plus 4 HP. |
+| Existing regressions | Passed | The complete prior preparation, creature-AI, fishing, trade, guide-assembly, manuscript-loot, container, Creative, and exclusivity GameTests remain in the suite. |
+| Loot statistics | Passed | 100,000 actual loaded-table rolls per approved source verify existing manuscript probabilities and conditional preparation distributions. Observed per-item rates were within six standard errors; examples include temple Cure-all 1.671%/Antidote 1.748%, shipwreck Tonic 2.027%/Bait 2.024%, and hoglin-stable Repellent 3.971%. At most one combined mod reward appeared, ordinary loot remained, and no enhanced preparation generated. |
+| Data loading | Passed | The dedicated GameTest server loaded 1,326 recipes and 1,432 advancements without a Roots & Remedies parse error. |
+| Full build/package audit | Passed | Java 21 `clean build` produced `rootsandremedies-0.3.0.jar`. The JAR reports 0.3.0, contains the enhanced component/framework, recipe serializer, all 17 recipes, discovery advancements, two crafting advancements, localization, and loot data, while excluding GameTest classes. All source JSON parses. |
+| Client startup/resource reload | Passed | The development client loaded Roots & Remedies 0.3.0, the mod resource pack, sound engine, item/block/effect atlases, models, and client setup without a matching asset or class-loading error; the run was then intentionally stopped. |
+| Dedicated-server startup | Passed | The dedicated server loaded 1,326 recipes and 1,432 advancements, opened the world, and reached `Done` without client-only loading errors; it was then intentionally stopped. |
+| Manual gameplay/UI | Pending | See the checklist below. |
+
+The standard vanilla glint is the approved compatibility fallback. A separately golden glint would require invasive per-render-layer client hooks or risk changing unrelated enchanted items. Enhanced items still use gold names, green improved-stat text, the gold refinement line, and unchanged owner artwork. No JEI dependency or plugin was added; the recipes remain shapeless and recipe-book compatible at the data level, while actual recipe-book and JEI presentation remain manual checks.
+
+Conditional preparation chances produce these unconditional totals after manuscript selection: temple 3.4%, shepherd 3.4%, dungeon 3.9%, mineshaft 3.6%, shipwreck 4.0%, igloo 2.75%, ruined portal 3.68%, outpost 2.55%, jungle temple 2.8%, mansion 3.0%, and hoglin stable 4.0%. Multi-entry totals are divided uniformly among their listed items.
+
+### 0.3.0 outstanding manual checks
+
+- [ ] Craft every enhancement in Survival using both its manuscript and the guide; inspect recipe-book visibility, repeated/shift-click behavior, stacked inputs, full-inventory remainders, and absence of duplication.
+- [ ] Repeat enhancement crafting on a dedicated multiplayer server, reconnect, transfer/drop/pick up items, and reload the world; verify enhanced state and partial doses synchronize and persist.
+- [ ] Confirm A Better Remedy triggers only from actual enhancement crafting and Master of the Craft retains each of 17 cumulative criteria without requiring simultaneous possession.
+- [ ] Inspect every enhanced variant in inventory, hotbar, main/offhand, dropped form, and creative tab. Confirm gold name, standard glint, green changed statistic, refinement line, correct dose tooltip/model, and unchanged texture.
+- [ ] Confirm base and enhanced preparations cannot stack, all final containers match the base item, invalid/interrupted/Creative uses remain non-consuming, and full-inventory containers are returned or dropped once.
+- [ ] Exercise all 12 enhanced persistent preparations in gameplay for exact durations, refresh/replacement, milk/Cure-all removal, death behavior, and unchanged protective potency.
+- [ ] Open naturally generated examples of all eleven approved containers; confirm ordinary loot plus no more than one full ordinary preparation or manuscript and no reward in unrelated sources.
+- [ ] Validate the enhancement recipe presentation with and without JEI installed; confirm JEI communicates the reusable knowledge and full-dose requirement or record the UI limitation.
+
+## Previously completed environmental preparations
 
 - [x] Frost Salve.
 - [x] Ember Salve.

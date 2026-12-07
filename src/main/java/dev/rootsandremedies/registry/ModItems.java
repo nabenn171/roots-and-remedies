@@ -19,6 +19,7 @@ import dev.rootsandremedies.item.RecoveryFeedItem;
 import dev.rootsandremedies.item.ShepherdsSalveItem;
 import dev.rootsandremedies.item.WoundDressingItem;
 import dev.rootsandremedies.knowledge.ManuscriptDiscipline;
+import dev.rootsandremedies.enhancement.PreparationValues;
 import java.util.List;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -67,6 +68,7 @@ public final class ModItems {
                             .component(ModDataComponents.REMAINING_DOSES.get(), MultiDosePreparationItem.MAX_DOSES),
                     ModMobEffects.FELINE_MUSK,
                     600,
+                    PreparationValues.FELINE_ENHANCED_DURATION,
                     "tooltip.rootsandremedies.feline_musk"
             )
     );
@@ -78,6 +80,7 @@ public final class ModItems {
                             .component(ModDataComponents.REMAINING_DOSES.get(), MultiDosePreparationItem.MAX_DOSES),
                     ModMobEffects.WOLF_MUSK,
                     600,
+                    PreparationValues.WOLF_ENHANCED_DURATION,
                     "tooltip.rootsandremedies.wolf_musk"
             )
     );
@@ -89,6 +92,7 @@ public final class ModItems {
                             .component(ModDataComponents.REMAINING_DOSES.get(), MultiDosePreparationItem.MAX_DOSES),
                     ModMobEffects.HOGLIN_REPELLENT,
                     900,
+                    PreparationValues.HOGLIN_ENHANCED_DURATION,
                     "tooltip.rootsandremedies.hoglin_repellent"
             )
     );
@@ -100,6 +104,7 @@ public final class ModItems {
                             .component(ModDataComponents.REMAINING_DOSES.get(), MultiDosePreparationItem.MAX_DOSES),
                     ModMobEffects.SILVERFISH_REPELLENT,
                     1_200,
+                    PreparationValues.SILVERFISH_ENHANCED_DURATION,
                     "tooltip.rootsandremedies.silverfish_repellent"
             )
     );
@@ -186,6 +191,16 @@ public final class ModItems {
                 MANUSCRIPT_DETERRENCE.get(),
                 MANUSCRIPT_HUSBANDRY.get(),
                 MANUSCRIPT_WILDS.get()
+        );
+    }
+
+    public static List<Item> basePreparationItems() {
+        return List.of(
+                CURE_ALL.get(), HERBAL_ANTIDOTE.get(), MEDICINAL_WRAP.get(), WOUND_DRESSING.get(),
+                SHEPHERDS_SALVE.get(), RECOVERY_FEED.get(), MOVEMENT_SALVE.get(), EMBER_SALVE.get(),
+                FROST_SALVE.get(), CARRION_BALM.get(), CREEPER_MUSK.get(), FELINE_MUSK.get(),
+                WOLF_MUSK.get(), HOGLIN_REPELLENT.get(), SILVERFISH_REPELLENT.get(),
+                DIVERS_TONIC.get(), ANGLERS_BAIT.get()
         );
     }
 

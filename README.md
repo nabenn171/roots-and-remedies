@@ -4,7 +4,7 @@
 
 Roots & Remedies is a Vanilla+ NeoForge mod for Minecraft 1.21.1. It will add grounded medicinal treatments, environmental protection, creature repellents, and animal care using existing vanilla ingredients.
 
-This repository is currently at development version `0.2.0`. All seventeen approved preparations are implemented, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the craftable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a vanilla advancement branch.
+This repository is currently at development version `0.3.0`. All seventeen approved preparations now have enhanced variants, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the reusable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a vanilla advancement branch.
 
 ## Herbal Knowledge
 
@@ -14,7 +14,17 @@ One data-driven NeoForge global loot modifier adds at most one manuscript to app
 
 Expert librarians have a supported NeoForge trade listing which produces an actual manuscript-purchase offer for approximately 25% of newly generated experts. Vanilla merchant costs cannot match a shared item tag without invasive changes, so each offer chooses one fixed manuscript type and pays 5–8 emeralds for it, up to four uses. Newly generated wandering traders independently roll once for a 10% chance to append one 24-emerald manuscript sale; the persistent roll marker and ordinary merchant-offer serialization prevent rerolling on reopen or reload.
 
-The Herbalist's Guide uses a standard shaped 3×3 recipe containing all eight distinct manuscripts around a vanilla book. Four ordinary advancements track obtaining a preparation, finding any manuscript, separately discovering all eight, and actually crafting the guide. No enhancement recipes or guide interface exist in 0.2.0.
+The Herbalist's Guide uses a standard shaped 3×3 recipe containing all eight distinct manuscripts around a vanilla book. That assembly still consumes every ingredient. Four ordinary advancements track obtaining a preparation, finding any manuscript, separately discovering all eight, and actually crafting the guide.
+
+## Enhanced preparations
+
+Every preparation uses the same registered item plus a persistent, network-synchronized `enhanced` data component. This keeps existing textures, dose-sensitive models, application logic, stack limits, containers, and recipe identity while ensuring base and enhanced stacks remain distinct. Enhanced items have an `Enhanced` prefix, golden name, vanilla enchantment glint, green improved-stat text, and the refinement line. The standard glint is the deliberate compatibility fallback: recoloring only these items would require invasive rendering hooks or a global change to vanilla enchanted items.
+
+Enhancement recipes are ordinary shapeless crafting recipes backed by a narrow component-aware serializer. A full base preparation plus its matching manuscript—or the Herbalist's Guide—produces exactly one enhanced preparation and returns the knowledge item to its crafting slot. Partial multi-dose preparations, already enhanced inputs, wrong manuscripts, and extra ingredients do not match. Manuscripts stack safely because one item is consumed and one remainder is returned per craft. The guide substitutes for every discipline, while its own assembly recipe continues to consume all eight manuscripts and the book.
+
+The recipes use vanilla recipe-book data and inherit the shapeless recipe representation, but JEI is not installed in the development environment and no mandatory JEI dependency was added. Live recipe-book display, JEI display of the reusable remainder/full-dose rule, shift-click crafting, full-inventory remainder behavior, and multiplayer crafting remain manual compatibility checks.
+
+The existing data-driven loot modifier also allows one rare, ordinary base preparation after a failed manuscript roll in eleven approved chest sources. The configured chance is conditional on no manuscript; selections are uniform, full-dose where applicable, never enhanced, and mutually exclusive with the mod's manuscript reward. Vanilla and unrelated modded loot remain additive and unchanged.
 
 ## Preparation architecture
 

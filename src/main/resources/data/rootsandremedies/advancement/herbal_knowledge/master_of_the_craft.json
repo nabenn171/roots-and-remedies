@@ -1,0 +1,24 @@
+{
+  "parent":"rootsandremedies:herbal_knowledge/a_better_remedy",
+  "display":{"icon":{"id":"rootsandremedies:herbalists_guide"},"title":{"translate":"advancements.rootsandremedies.herbal_knowledge.master_of_the_craft.title"},"description":{"translate":"advancements.rootsandremedies.herbal_knowledge.master_of_the_craft.description"},"frame":"challenge","show_toast":true,"announce_to_chat":true,"hidden":false},
+  "criteria":{
+    "cure_all":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_cure_all"}},
+    "medicinal_wrap":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_medicinal_wrap"}},
+    "wound_dressing":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_wound_dressing"}},
+    "herbal_antidote":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_herbal_antidote"}},
+    "recovery_feed":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_recovery_feed"}},
+    "movement_salve":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_movement_salve"}},
+    "divers_tonic":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_divers_tonic"}},
+    "ember_salve":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_ember_salve"}},
+    "frost_salve":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_frost_salve"}},
+    "carrion_balm":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_carrion_balm"}},
+    "wolf_musk":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_wolf_musk"}},
+    "creeper_musk":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_creeper_musk"}},
+    "feline_musk":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_feline_musk"}},
+    "silverfish_repellent":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_silverfish_repellent"}},
+    "shepherds_salve":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_shepherds_salve"}},
+    "anglers_bait":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_anglers_bait"}},
+    "hoglin_repellent":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"rootsandremedies:enhance_hoglin_repellent"}}
+  },
+  "requirements":[["cure_all"],["medicinal_wrap"],["wound_dressing"],["herbal_antidote"],["recovery_feed"],["movement_salve"],["divers_tonic"],["ember_salve"],["frost_salve"],["carrion_balm"],["wolf_musk"],["creeper_musk"],["feline_musk"],["silverfish_repellent"],["shepherds_salve"],["anglers_bait"],["hoglin_repellent"]]
+}

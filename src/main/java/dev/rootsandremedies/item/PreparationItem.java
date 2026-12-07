@@ -1,5 +1,6 @@
 package dev.rootsandremedies.item;
 
+import dev.rootsandremedies.enhancement.EnhancementHelper;
 import java.util.List;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.network.chat.Component;
@@ -43,18 +44,18 @@ public abstract class PreparationItem extends Item {
             return ItemUtils.startUsingInstantly(level, player, hand);
         }
 
-        return canApply(player)
+        return canApply(stack, player)
                 ? ItemUtils.startUsingInstantly(level, player, hand)
                 : InteractionResultHolder.fail(stack);
     }
 
     @Override
     public final ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
-        if (level.isClientSide || !(livingEntity instanceof Player player) || !canApply(player)) {
+        if (level.isClientSide || !(livingEntity instanceof Player player) || !canApply(stack, player)) {
             return stack;
         }
 
-        if (!applyTreatment(player)) {
+        if (!applyTreatment(stack, player)) {
             return stack;
         }
 
@@ -79,13 +80,25 @@ public abstract class PreparationItem extends Item {
     @Override
     public final void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         appendDescriptionTooltip(stack, tooltip);
+        EnhancementHelper.appendRefinement(stack, tooltip);
         appendUsageTooltip(stack, tooltip);
     }
 
-    protected abstract boolean canApply(Player player);
+    @Override
+    public Component getName(ItemStack stack) {
+        Component baseName = super.getName(stack);
+        return EnhancementHelper.isEnhanced(stack) ? EnhancementHelper.enhancedName(baseName) : baseName;
+    }
+
+    @Override
+    public boolean isFoil(ItemStack stack) {
+        return EnhancementHelper.isEnhanced(stack) || super.isFoil(stack);
+    }
+
+    protected abstract boolean canApply(ItemStack stack, Player player);
 
     /** Returns true only when the server actually applied a treatment benefit. */
-    protected abstract boolean applyTreatment(Player player);
+    protected abstract boolean applyTreatment(ItemStack stack, Player player);
 
     protected abstract ItemStack finishSuccessfulApplication(ItemStack stack, Player player);
 
