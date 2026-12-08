@@ -1,0 +1,12 @@
+{
+  "parent": "rootsandremedies:herbal_knowledge/field_medic",
+  "display": {
+    "icon": { "id": "rootsandremedies:shepherds_salve" },
+    "title": { "translate": "advancements.rootsandremedies.herbal_knowledge.mans_best_friend.title" },
+    "description": { "translate": "advancements.rootsandremedies.herbal_knowledge.mans_best_friend.description" },
+    "frame": "task", "show_toast": true, "announce_to_chat": true, "hidden": false
+  },
+  "criteria": {
+    "animal_healed": { "trigger": "rootsandremedies:preparation_action", "conditions": { "action": "mans_best_friend" } }
+  }
+}

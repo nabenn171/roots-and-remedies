@@ -4,7 +4,7 @@
 
 Roots & Remedies is a Vanilla+ NeoForge mod for Minecraft 1.21.1. It will add grounded medicinal treatments, environmental protection, creature repellents, and animal care using existing vanilla ingredients.
 
-This repository is currently at development version `0.3.0`. All seventeen approved preparations now have enhanced variants, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the reusable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a vanilla advancement branch.
+This repository is currently at development version `0.4.0`. All seventeen approved preparations have enhanced variants, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the reusable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a thirteen-advancement gameplay branch. All twelve visible custom remedy effects now use finalized owner artwork.
 
 ## Herbal Knowledge
 
@@ -22,7 +22,7 @@ Every preparation uses the same registered item plus a persistent, network-synch
 
 Enhancement recipes are ordinary shapeless crafting recipes backed by a narrow component-aware serializer. A full base preparation plus its matching manuscript—or the Herbalist's Guide—produces exactly one enhanced preparation and returns the knowledge item to its crafting slot. Partial multi-dose preparations, already enhanced inputs, wrong manuscripts, and extra ingredients do not match. Manuscripts stack safely because one item is consumed and one remainder is returned per craft. The guide substitutes for every discipline, while its own assembly recipe continues to consume all eight manuscripts and the book.
 
-The recipes use vanilla recipe-book data and inherit the shapeless recipe representation, but JEI is not installed in the development environment and no mandatory JEI dependency was added. Live recipe-book display, JEI display of the reusable remainder/full-dose rule, shift-click crafting, full-inventory remainder behavior, and multiplayer crafting remain manual compatibility checks.
+The recipes use vanilla recipe-book data and inherit the shapeless recipe representation. JEI 19.69.0.456 is available only as an optional development runtime (`-Penable_jei=true`); the production mod has no JEI dependency or JEI class references. JEI displays both ordinary and enhancement recipes, including the reusable Guide input and enhanced output. Because base and enhanced preparations share registered item identities and differ by components, JEI reports duplicate creative variants and its ingredient browser does not list every enhanced state separately. Recipe output display is correct; recipe transfer, all reusable remainders, and full-inventory behavior remain hands-on checks.
 
 The existing data-driven loot modifier also allows one rare, ordinary base preparation after a failed manuscript roll in eleven approved chest sources. The configured chance is conditional on no manuscript; selections are uniform, full-dose where applicable, never enhanced, and mutually exclusive with the mod's manuscript reward. Vanilla and unrelated modded loot remain additive and unchanged.
 
@@ -88,6 +88,8 @@ On Windows, run these from this directory:
 
 The dedicated-server run uses `--nogui`. The first run may download Minecraft, NeoForge, mappings, assets, and a Java 21 toolchain.
 
+JEI is optional and used only for development validation. It is enabled by default in this checkout; use `-Penable_jei=false` on a client or server command to test the production dependency boundary. The built mod does not require JEI.
+
 Gradle itself must be launched with a supported JVM. Java 21 is recommended. If the machine's default `java` is Java 26, set `JAVA_HOME` to a Java 21 installation before running the wrapper. A Java 17 bootstrap JVM also works because Gradle selects the configured Java 21 toolchain for compilation and Minecraft execution.
 
 If this checkout remains under OneDrive and Java reports `AccessDeniedException` while closing dependency JARs, place the Gradle user home outside OneDrive for the command, for example:
@@ -96,6 +98,10 @@ If this checkout remains under OneDrive and Java reports `AccessDeniedException`
 $env:GRADLE_USER_HOME = "$env:LOCALAPPDATA\Temp\roots-remedies-gradle-home"
 .\gradlew.bat build
 ```
+
+## Datapack customization
+
+Pack authors can replace the ordinary recipe and recipe-discovery JSON files, tune manuscript and natural-preparation loot in `data/rootsandremedies/loot_modifiers/manuscript_loot.json`, and extend the included entity, item, and mob-effect tags. Merchant generation chances, remedy durations and potency, and global preparation enablement remain code-defined in 0.4.0. A future server configuration should preserve datapack precedence and clearly define synchronization and reload behavior; none is introduced by this milestone.
 
 ## Documentation
 

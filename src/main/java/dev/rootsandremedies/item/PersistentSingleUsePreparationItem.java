@@ -58,7 +58,11 @@ public abstract class PersistentSingleUsePreparationItem extends SingleUsePrepar
                 0.5F,
                 soundPitch
         );
+        afterEffectApplied(stack, player);
         return true;
+    }
+
+    protected void afterEffectApplied(ItemStack stack, Player player) {
     }
 
     @Override

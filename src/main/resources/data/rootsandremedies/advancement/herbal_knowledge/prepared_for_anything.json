@@ -1,0 +1,34 @@
+{
+  "parent": "rootsandremedies:herbal_knowledge/root",
+  "display": {
+    "icon": { "id": "rootsandremedies:cure_all" },
+    "title": { "translate": "advancements.rootsandremedies.herbal_knowledge.prepared_for_anything.title" },
+    "description": { "translate": "advancements.rootsandremedies.herbal_knowledge.prepared_for_anything.description" },
+    "frame": "challenge", "show_toast": true, "announce_to_chat": true, "hidden": false
+  },
+  "criteria": {
+    "cure_all": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:cure_all" }] } },
+    "herbal_antidote": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:herbal_antidote" }] } },
+    "medicinal_wrap": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:medicinal_wrap" }] } },
+    "wound_dressing": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:wound_dressing" }] } },
+    "shepherds_salve": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:shepherds_salve" }] } },
+    "recovery_feed": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:recovery_feed" }] } },
+    "movement_salve": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:movement_salve" }] } },
+    "ember_salve": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:ember_salve" }] } },
+    "frost_salve": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:frost_salve" }] } },
+    "carrion_balm": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:carrion_balm" }] } },
+    "creeper_musk": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:creeper_musk" }] } },
+    "feline_musk": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:feline_musk" }] } },
+    "wolf_musk": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:wolf_musk" }] } },
+    "hoglin_repellent": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:hoglin_repellent" }] } },
+    "silverfish_repellent": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:silverfish_repellent" }] } },
+    "divers_tonic": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:divers_tonic" }] } },
+    "anglers_bait": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "rootsandremedies:anglers_bait" }] } }
+  },
+  "requirements": [
+    ["cure_all"], ["herbal_antidote"], ["medicinal_wrap"], ["wound_dressing"],
+    ["shepherds_salve"], ["recovery_feed"], ["movement_salve"], ["ember_salve"],
+    ["frost_salve"], ["carrion_balm"], ["creeper_musk"], ["feline_musk"],
+    ["wolf_musk"], ["hoglin_repellent"], ["silverfish_repellent"], ["divers_tonic"], ["anglers_bait"]
+  ]
+}

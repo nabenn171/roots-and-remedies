@@ -27,7 +27,10 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        name = "Jared's Maven"
+        url = "https://maven.blamejared.com"
+    }
 }
 
 base {
@@ -121,11 +124,11 @@ configurations {
 }
 
 dependencies {
-    // JEI integration will be added in a later milestone. Keep it optional by using
-    // compileOnly for its API and localRuntime for development-time validation.
-    // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-    // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    // JEI is available only in development runs. Roots & Remedies links no JEI
+    // classes, so release builds and dedicated servers retain no runtime dependency.
+    if ((findProperty('enable_jei') ?: 'true').toBoolean()) {
+        localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    }
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

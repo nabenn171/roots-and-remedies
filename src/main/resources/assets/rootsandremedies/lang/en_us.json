@@ -115,5 +115,19 @@
   "advancements.rootsandremedies.herbal_knowledge.a_better_remedy.title": "A Better Remedy",
   "advancements.rootsandremedies.herbal_knowledge.a_better_remedy.description": "Craft any enhanced preparation.",
   "advancements.rootsandremedies.herbal_knowledge.master_of_the_craft.title": "Master of the Craft",
-  "advancements.rootsandremedies.herbal_knowledge.master_of_the_craft.description": "Craft all 17 distinct enhanced preparations."
+  "advancements.rootsandremedies.herbal_knowledge.master_of_the_craft.description": "Craft all 17 distinct enhanced preparations.",
+  "advancements.rootsandremedies.herbal_knowledge.field_medic.title": "Field Medic",
+  "advancements.rootsandremedies.herbal_knowledge.field_medic.description": "Restore your health with Cure-all, a Medicinal Wrap, or a Wound Dressing.",
+  "advancements.rootsandremedies.herbal_knowledge.mans_best_friend.title": "Man's Best Friend",
+  "advancements.rootsandremedies.herbal_knowledge.mans_best_friend.description": "Heal an injured animal with Shepherd's Salve.",
+  "advancements.rootsandremedies.herbal_knowledge.below_the_surface.title": "Below the Surface",
+  "advancements.rootsandremedies.herbal_knowledge.below_the_surface.description": "Apply Diver's Tonic while submerged underwater.",
+  "advancements.rootsandremedies.herbal_knowledge.gone_fishing.title": "Gone Fishing",
+  "advancements.rootsandremedies.herbal_knowledge.gone_fishing.description": "Land a catch while protected by Angler's Bait.",
+  "advancements.rootsandremedies.herbal_knowledge.natural_defenses.title": "Natural Defenses",
+  "advancements.rootsandremedies.herbal_knowledge.natural_defenses.description": "Let Herbal Antidote prevent bee or cave spider venom.",
+  "advancements.rootsandremedies.herbal_knowledge.prepared_for_anything.title": "Prepared for Anything",
+  "advancements.rootsandremedies.herbal_knowledge.prepared_for_anything.description": "Obtain all 17 base preparations.",
+  "advancements.rootsandremedies.herbal_knowledge.against_the_elements.title": "Against the Elements",
+  "advancements.rootsandremedies.herbal_knowledge.against_the_elements.description": "Apply Movement Salve, Ember Salve, and Frost Salve."
 }

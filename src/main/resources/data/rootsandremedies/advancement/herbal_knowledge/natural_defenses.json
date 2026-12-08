@@ -1,0 +1,12 @@
+{
+  "parent": "rootsandremedies:herbal_knowledge/root",
+  "display": {
+    "icon": { "id": "rootsandremedies:herbal_antidote" },
+    "title": { "translate": "advancements.rootsandremedies.herbal_knowledge.natural_defenses.title" },
+    "description": { "translate": "advancements.rootsandremedies.herbal_knowledge.natural_defenses.description" },
+    "frame": "task", "show_toast": true, "announce_to_chat": true, "hidden": false
+  },
+  "criteria": {
+    "venom_prevented": { "trigger": "rootsandremedies:preparation_action", "conditions": { "action": "venom_prevented" } }
+  }
+}

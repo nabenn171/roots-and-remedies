@@ -549,7 +549,7 @@ Conditional preparation chances produce these unconditional totals after manuscr
 - [x] Movement Salve.
 - [ ] Environmental compatibility testing.
 
-## 0.4.0 — Creature preparations
+## Previously completed creature preparations
 
 - [x] Silverfish Repellent.
 - [x] Carrion Balm.
@@ -593,14 +593,14 @@ Conditional preparation chances produce these unconditional totals after manuscr
 - [x] Verify `LivingBreatheEvent` ordering and controls: NeoForge receives consumption after vanilla Oxygen Bonus/Respiration calculation and exposes consumption/refill independently.
 - [x] Inspect 1.21.1 fishing initialization: `FishingHook.catchingFish` generates 100–600 ticks, subtracts Lure, then applies rain/sky decrements on later ticks; no supported event exposes only this initialization.
 - [x] Prevent Diver's Tonic container duplication with a crafting-type shapeless recipe that suppresses only the incorporated honey bottle's normal remainder.
-- [ ] Verify JEI handling of partially consumed items.
+- [x] Verify JEI handling of component-sensitive preparations: ordinary and enhancement recipes display correctly, while enhanced component variants are not separately enumerated in the ingredient browser without a JEI subtype plugin.
 
 ## Known issues and blockers
 
 - The host's default Java is Oracle JDK 26. Gradle 9.2.1 cannot evaluate this project's Groovy scripts when launched on Java 26 (`Unsupported class file major version 70`). Launch Gradle with Java 21, or use the installed Java 17 as the bootstrap JVM; Gradle then selects the provisioned Java 21 toolchain for compilation and game runs.
 - On this OneDrive-hosted checkout, Java's ZIP filesystem can intermittently receive `AccessDeniedException` while closing dependency JARs in a Gradle cache stored under OneDrive. A Gradle user home outside OneDrive avoids the build-side lock. Codex's sandbox also requires explicit permission for a launched game process to read that external cache.
 - Gradle reports deprecations in the current build/plugin stack that will be incompatible with Gradle 10. This does not block Gradle 9.2.1 or NeoForge 21.1.267.
-- JEI integration is intentionally deferred; it must remain optional at runtime when added.
+- JEI 19.69.0.456 is validated as an optional development runtime. Its ingredient browser does not enumerate enhanced component states separately; the production mod remains independent of JEI.
 - The 0.0.3 automated regression test validates server-side lifecycle logic and component serialization. Real client/server inventory synchronization, visible tooltip/model transitions, and full world save/reload still require manual in-game confirmation.
 - Recipe-book presentation and crafting-grid remainders still require manual in-game verification.
 - Several creature remedies may require careful event-, goal-, or AI-level integration. Mixins are not approved by default.
@@ -621,7 +621,7 @@ Conditional preparation chances produce these unconditional totals after manuscr
 | Dedicated server startup | Passed | NeoForge loaded Roots & Remedies 0.0.2, recipes, and advancements and reached `Done` on 2026-11-26; run intentionally stopped. |
 | Cure-all gameplay lifecycle | Pending | Implementation reviewed, but consumption, healing, effect curing, dose transitions, creative behavior, and final bottle return were not manually exercised in-game. |
 | Recipe-book and crafting-grid behavior | Pending | Data loaded successfully; UI visibility and live container returns were not manually exercised. |
-| JEI integration | Pending | JEI is absent; the standard recipe is intentionally implemented without a JEI plugin. |
+| 0.4.0 optional JEI validation | Passed with documented limitation | Ordinary and enhancement recipes display correctly with JEI 19.69.0.456, including enhanced output and reusable Guide input. Enhanced component states are not distinct ingredient-list entries. No-JEI client and server startup both pass. |
 | 0.0.3 Java 21 `compileJava` | Passed | Completed on 2026-11-26 after the shared stack-replacement correction. |
 | 0.0.3 clean `build` | Passed | Completed with Java 21 on 2026-11-26; the production `rootsandremedies-0.0.3.jar` was generated after removing the temporary GameTest fixture. |
 | 0.0.3 dedicated GameTest | Passed | One required test passed on 2026-11-26. It verified 3→2→1→glass, distinct partial replacement stacks, main/offhand use, creative/invalid/interrupted preservation, milk-curable Poison removal, exact 2 HP healing, 2-dose model state, and component serialization. |
@@ -674,3 +674,46 @@ Milestone 0.0.12 completes the fifteen approved base preparations. `HoglinAiMixi
 Silverfish Repellent extends the existing `TargetingConditionsMixin` with a head check limited to a Silverfish attacker, protected player target, and positive-range conditions. This rejects ranged natural acquisition completely, rather than relying on Carrion Balm's two-block minimum visibility distance. Native target continuation does not call this path, and `HurtByTargetGoal` uses range `-1`, so retaliation and its direct ally-alert target assignment remain unchanged. Spawning, infested-block emergence/merging, friend wake-up, movement, and endermites are not modified. These mixins add no custom networking or global state. A mob still has one physical Brain/target state, so incompatible simultaneous multiplayer pressures resolve through ordinary nearest-visible and vanilla activity selection.
 
 Milestone 0.1.1 adds two ordinary persistent remedies through a shared single-use application class. Diver's Tonic uses NeoForge's `LivingBreatheEvent` after vanilla breathing and Respiration calculations, alternating only positive air-consumption opportunities while leaving maximum air, refill, depleted-air behavior, and drowning cadence untouched. Angler's Bait requires one narrow `FishingHook.catchingFish` mixin because NeoForge exposes no event for the initial wait assignment; it scales a newly initialized, already-Lure-adjusted positive wait once and leaves later weather, approach, bite, loot, durability, and open-water logic vanilla. Diver's Tonic uses a registered shapeless-recipe serializer solely to suppress the honey bottle's normal glass remainder because that container is incorporated into the tonic; other ingredient remainders retain vanilla behavior. No custom networking or global entity scan was added.
+
+## Milestone 0.4.0 — Polish & Presentation
+
+Status: implementation and automated validation complete; final hands-on gameplay checklist remains.
+
+### Completed
+
+- Installed all twelve owner-supplied 18×18 status-effect icons byte-for-byte and removed the temporary vanilla icon declarations.
+- Added seven gameplay advancements, bringing the Herbal Knowledge branch to thirteen: Field Medic, Man's Best Friend, Below the Surface, Gone Fishing, Natural Defenses, Against the Elements, and Prepared for Anything.
+- Tied advancement criteria to completed server-authoritative outcomes rather than item possession alone.
+- Added restrained local feedback for an actually prevented supported venom effect.
+- Reordered the creative tab so base/enhanced preparation pairs remain adjacent and the Guide precedes the ordered manuscripts.
+- Audited active dynamic tooltips against shared values and component state; no gameplay-stat or balance correction was required.
+- Added optional JEI 19.69.0.456 to the development runtime, with a property to remove it completely for compatibility testing. No production JEI dependency or plugin is present.
+- Documented datapack customization surfaces and future server-configuration recommendations without introducing a configuration system.
+
+### Verification performed on 2026-12-07
+
+- Java 21 compilation and clean production build passed; `rootsandremedies-0.4.0.jar` was generated with JEI disabled.
+- Thirteen required GameTests passed, including the new advancement data/criteria audit and all prior remedy regressions.
+- Controlled Angler's Bait initialization remained correct across Lure 0–3 (`449→292`, `336→219`, `321→209`, `52→34`).
+- Client startup with JEI passed. JEI loaded 1,325 recipes and 1,717 ingredients; filtering to Roots & Remedies showed all 26 registered item identities. Base and Guide enhancement recipe displays were inspected, including the enhanced Cure-all output and reusable Guide input.
+- Client startup without JEI passed with only Minecraft, NeoForge, and Roots & Remedies loaded, demonstrating no mandatory client dependency or classloading issue.
+- Dedicated-server startup without JEI passed on Java 21. It loaded Roots & Remedies 0.4.0, 1,326 recipes, and 1,439 advancements and reached `Done` without client-only loading failure.
+- All twelve installed effect PNGs are 18×18 transparent ARGB images and match their owner-source SHA-256 hashes.
+- Production-JAR audit passed: version 0.4.0, all twelve final effect icons with matching source/JAR hashes, all seven new advancement resources, no GameTest entries, no JEI entries, and no artwork-generation scripts. All 126 source resource JSON files parse successfully.
+- Vanilla recipe data audit found 35 recipe definitions (17 base, 17 enhancement, and the Guide) plus 26 recipe-discovery advancements. Existing crafting GameTests cover matching, full-dose output, reusable knowledge, and partial-dose rejection; live recipe-book presentation remains manual.
+
+### Outstanding manual validation
+
+- Earn each of the seven new advancements in normal Survival play and confirm its parent, toast, title, description, and one-time behavior.
+- Confirm the venom-prevention particles and quiet sound are noticeable but restrained, do not reveal the attacker, and do not play for unsupported or unprevented effects.
+- Inspect every final effect icon in both the HUD and inventory at normal GUI scales, including simultaneous vanilla effects and effect expiry/refresh.
+- Review all preparation and manuscript tooltips in Survival, Creative, and enhanced/dose states for wrapping, color, localization, and numerical agreement.
+- Exercise the vanilla recipe book for all ordinary and enhancement recipes: discovery, display, shift-click, reusable manuscript/Guide remainder, partial-dose rejection, full inventory, and multiplayer crafting.
+- Repeat those crafting checks through JEI recipe transfer where supported. JEI correctly displays enhancement outputs, but its ingredient list treats base/enhanced component variants as duplicate creative entries rather than separate identities.
+- Run the future master gameplay checklist for all remedy effects, targeting/retaliation exceptions, container returns, save/reload, and multiplayer synchronization.
+
+### Technical limitations
+
+- JEI's ingredient browser does not enumerate every enhanced component state as a separate ingredient. Adding a subtype interpreter would require a JEI-specific plugin; this remains deliberately optional because recipe display is correct and the production mod has no JEI dependency.
+- Custom advancement runtime triggering has focused data and lifecycle coverage, but actual toast/layout presentation can only be confirmed in normal player gameplay.
+- Recipes, loot tables, and entity/effect/item tags are datapack-customizable. Merchant chances and gameplay constants remain code-defined until a separately approved server configuration milestone.

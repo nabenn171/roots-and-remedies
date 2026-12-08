@@ -1,0 +1,12 @@
+{
+  "parent": "rootsandremedies:herbal_knowledge/root",
+  "display": {
+    "icon": { "id": "rootsandremedies:divers_tonic" },
+    "title": { "translate": "advancements.rootsandremedies.herbal_knowledge.below_the_surface.title" },
+    "description": { "translate": "advancements.rootsandremedies.herbal_knowledge.below_the_surface.description" },
+    "frame": "task", "show_toast": true, "announce_to_chat": true, "hidden": false
+  },
+  "criteria": {
+    "applied_underwater": { "trigger": "rootsandremedies:preparation_action", "conditions": { "action": "divers_tonic_underwater" } }
+  }
+}

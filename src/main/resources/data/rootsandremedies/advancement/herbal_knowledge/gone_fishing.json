@@ -1,0 +1,12 @@
+{
+  "parent": "rootsandremedies:herbal_knowledge/below_the_surface",
+  "display": {
+    "icon": { "id": "rootsandremedies:anglers_bait" },
+    "title": { "translate": "advancements.rootsandremedies.herbal_knowledge.gone_fishing.title" },
+    "description": { "translate": "advancements.rootsandremedies.herbal_knowledge.gone_fishing.description" },
+    "frame": "task", "show_toast": true, "announce_to_chat": true, "hidden": false
+  },
+  "criteria": {
+    "caught_item": { "trigger": "rootsandremedies:preparation_action", "conditions": { "action": "fishing_catch" } }
+  }
+}

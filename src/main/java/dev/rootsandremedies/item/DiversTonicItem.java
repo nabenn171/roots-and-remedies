@@ -1,11 +1,14 @@
 package dev.rootsandremedies.item;
 
+import dev.rootsandremedies.advancement.ModCriteria;
 import dev.rootsandremedies.registry.ModMobEffects;
 import dev.rootsandremedies.enhancement.EnhancementHelper;
 import dev.rootsandremedies.enhancement.PreparationValues;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -28,6 +31,13 @@ public final class DiversTonicItem extends PersistentSingleUsePreparationItem {
                 SoundEvents.GENERIC_DRINK,
                 1.0F
         );
+    }
+
+    @Override
+    protected void afterEffectApplied(ItemStack stack, Player player) {
+        if (player.isUnderWater() && player instanceof ServerPlayer serverPlayer) {
+            ModCriteria.PREPARATION_ACTION.get().trigger(serverPlayer, ModCriteria.DIVERS_TONIC_UNDERWATER);
+        }
     }
 
     @Override

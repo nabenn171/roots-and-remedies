@@ -1,11 +1,14 @@
 package dev.rootsandremedies.item;
 
+import dev.rootsandremedies.advancement.ModCriteria;
 import dev.rootsandremedies.effect.PersistentRemedyManager;
 import dev.rootsandremedies.enhancement.EnhancementHelper;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
@@ -62,6 +65,10 @@ public abstract class EnvironmentalSalveItem extends SingleUsePreparationItem {
                 0.5F,
                 1.2F
         );
+        if (player instanceof ServerPlayer serverPlayer) {
+            String action = BuiltInRegistries.MOB_EFFECT.getKey(remedy.value()).getPath();
+            ModCriteria.PREPARATION_ACTION.get().trigger(serverPlayer, action);
+        }
         return true;
     }
 

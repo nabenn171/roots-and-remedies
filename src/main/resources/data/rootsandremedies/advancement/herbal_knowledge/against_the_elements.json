@@ -1,0 +1,15 @@
+{
+  "parent": "rootsandremedies:herbal_knowledge/root",
+  "display": {
+    "icon": { "id": "rootsandremedies:frost_salve" },
+    "title": { "translate": "advancements.rootsandremedies.herbal_knowledge.against_the_elements.title" },
+    "description": { "translate": "advancements.rootsandremedies.herbal_knowledge.against_the_elements.description" },
+    "frame": "goal", "show_toast": true, "announce_to_chat": true, "hidden": false
+  },
+  "criteria": {
+    "movement": { "trigger": "rootsandremedies:preparation_action", "conditions": { "action": "movement_salve" } },
+    "ember": { "trigger": "rootsandremedies:preparation_action", "conditions": { "action": "ember_salve" } },
+    "frost": { "trigger": "rootsandremedies:preparation_action", "conditions": { "action": "frost_salve" } }
+  },
+  "requirements": [["movement"], ["ember"], ["frost"]]
+}

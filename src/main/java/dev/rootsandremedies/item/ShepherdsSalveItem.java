@@ -1,5 +1,6 @@
 package dev.rootsandremedies.item;
 
+import dev.rootsandremedies.advancement.ModCriteria;
 import dev.rootsandremedies.enhancement.EnhancementHelper;
 import dev.rootsandremedies.enhancement.PreparationValues;
 import dev.rootsandremedies.registry.ModTags;
@@ -8,6 +9,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -38,6 +40,10 @@ public final class ShepherdsSalveItem extends EntityTargetedPreparationItem {
         target.heal(target.getMaxHealth() * fraction);
         if (target.getHealth() <= healthBefore) {
             return false;
+        }
+
+        if (player instanceof ServerPlayer serverPlayer) {
+            ModCriteria.PREPARATION_ACTION.get().trigger(serverPlayer, ModCriteria.MANS_BEST_FRIEND);
         }
 
         target.level().playSound(

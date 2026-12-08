@@ -1,5 +1,7 @@
 package dev.rootsandremedies.effect;
 
+import dev.rootsandremedies.advancement.ModCriteria;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -45,7 +47,11 @@ public final class HealingTreatmentEffect extends MobEffect {
     @Override
     public boolean applyEffectTick(LivingEntity entity, int amplifier) {
         if (entity.isAlive() && entity.getHealth() < entity.getMaxHealth()) {
+            float healthBefore = entity.getHealth();
             entity.heal(1.0F);
+            if (entity.getHealth() > healthBefore && entity instanceof ServerPlayer player) {
+                ModCriteria.PREPARATION_ACTION.get().trigger(player, ModCriteria.FIELD_MEDIC);
+            }
         }
         return true;
     }

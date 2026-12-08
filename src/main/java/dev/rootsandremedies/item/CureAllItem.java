@@ -1,10 +1,12 @@
 package dev.rootsandremedies.item;
 
+import dev.rootsandremedies.advancement.ModCriteria;
 import dev.rootsandremedies.enhancement.EnhancementHelper;
 import dev.rootsandremedies.enhancement.PreparationValues;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
@@ -26,10 +28,14 @@ public final class CureAllItem extends MultiDosePreparationItem {
     @Override
     protected boolean applyTreatment(ItemStack stack, Player player) {
         boolean removedEffect = player.removeEffectsCuredBy(EffectCures.MILK);
-        boolean healed = player.getHealth() < player.getMaxHealth();
-        if (healed) {
+        float healthBefore = player.getHealth();
+        if (healthBefore < player.getMaxHealth()) {
             player.heal(EnhancementHelper.isEnhanced(stack)
                     ? PreparationValues.CURE_ALL_ENHANCED_HEAL : PreparationValues.CURE_ALL_BASE_HEAL);
+        }
+        boolean healed = player.getHealth() > healthBefore;
+        if (healed && player instanceof ServerPlayer serverPlayer) {
+            ModCriteria.PREPARATION_ACTION.get().trigger(serverPlayer, ModCriteria.FIELD_MEDIC);
         }
         return removedEffect || healed;
     }
