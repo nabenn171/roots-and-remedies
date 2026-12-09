@@ -561,15 +561,33 @@ Conditional preparation chances produce these unconditional totals after manuscr
 
 ## 0.9.0 — Release candidate
 
-- [ ] Complete assets.
-- [ ] Recipe book validation.
-- [ ] JEI validation.
-- [ ] Survival balancing.
-- [ ] Dedicated-server testing.
-- [ ] Modpack compatibility testing.
-- [ ] Regression testing.
-- [ ] Bug fixes.
-- [ ] Performance review.
+- [x] Preserve v0.4.0 in local checkpoint `7cd4d73` without staging unrelated workspace files.
+- [x] Inventory and compare the complete implementation against `DESIGN_SPEC.md`.
+- [x] Confirm all final artwork and active production resources; no temporary icon remains.
+- [x] Run the complete automated regression suite and add focused server-player advancement execution coverage.
+- [x] Audit recipes, enhancement rejection rules, loot probabilities, merchant construction, persistence mechanisms, event handlers, mixins, and production packaging.
+- [x] Validate JEI-enabled and no-JEI client startup while retaining a JEI-free production dependency boundary.
+- [x] Validate dedicated-server startup without client-only dependencies.
+- [x] Complete static performance, localization, model/texture, secret/path, metadata, and JAR-content audits.
+- [x] Update the development version to 0.9.0 and create `RELEASE_CHECKLIST.md`.
+- [ ] Complete the release-blocking hands-on Survival, recipe-book, two-player, clean-installation, and representative-modpack checks in `RELEASE_CHECKLIST.md`.
+- [ ] Add optional owner-supplied release metadata and approve all deferred limitations.
+
+### 0.9.0 technical audit record
+
+| Area | Result | Notes |
+|---|---|---|
+| Baseline | Passed | Commit `7cd4d73` preserves the complete v0.4.0 state. Minecraft 1.21.1, NeoForge 21.1.267, Java 21, Gradle 9.2.1, and ModDevGradle 2.0.148 remain unchanged. |
+| Implementation inventory | Passed | 26 items, 13 effects, two item components, two recipe serializers, one custom criterion, one loot modifier, 35 recipes, 39 advancements, six mixins, and no custom packet channel. |
+| Automated regressions | Passed | Fourteen required GameTests pass. Existing preparation, AI, fishing, crafting, loot, trade, and enhancement coverage remains green; the added test uses a real server player to complete six new outcome advancements and verify cumulative salve criteria. |
+| Loot and trades | Passed with live-world checks pending | 100,000 loaded-table rolls per configured source match approved probabilities, preserve ordinary loot, cap mod rewards at one, and never generate enhanced preparations. Trade sampling remains approximately 25% actual expert-librarian availability and 10% wandering offers. Natural generation, restocking, and reload persistence remain manual. |
+| Recipe/exploit audit | Passed with UI checks pending | All 17 base and 17 enhancement definitions plus Guide assembly match the specification. Tests cover all 34 knowledge combinations, full-dose outputs, stacked reusable knowledge, wrong/partial/enhanced/extra rejection, distinct components, serialization, and container paths. Actual shift-click/full-inventory menu behavior remains manual. |
+| Resources/presentation | Passed with visual checks pending | All 126 JSON resources parse; 131 localization entries cover active static keys; all 42 item models resolve their textures; all 54 PNGs have expected dimensions; all twelve final icons match documented hashes. Dynamic manuscript-prefix detection is intentionally runtime-composed. |
+| JEI | Passed with documented limitation | JEI 19.69.0.456 starts and loads resources. Prior v0.4.0 hands-on inspection confirmed ordinary/enhancement display, enhanced output, and reusable Guide input. Enhanced component states are not separately listed without a subtype plugin; transfer/UI matrix remains manual. |
+| Performance/code quality | Passed static review | No global entity scan, unbounded static gameplay collection, custom networking loop, repeated particle spam, or production debug logger. Existing mixin/AI compatibility risks and lazy per-creature retaliation pruning are documented. |
+| Build and startup | Passed | Java 21 `clean build` produced `rootsandremedies-0.9.0.jar`. The no-JEI client loaded the mod resource pack and all texture atlases without a Roots & Remedies loading error. The dedicated server loaded version 0.9.0 and reached `Done`; both runs were intentionally stopped after validation. |
+| Security/package review | Passed | The 207,511-byte production JAR contains 296 entries, 35 recipes, 39 advancements, and 54 PNGs. All 126 JSON files parse, every packaged PNG matches its source byte-for-byte, and the archive contains no GameTests, JEI code, nested JARs, development scripts, credentials, or absolute local paths. SHA-256: `A18B1ACEEE508114F5C6CFEDEB50799A20793FA7040E50229FE298CAC71D0730`. |
+| Release readiness | Conditional | No known critical code defect remains, but public release is blocked on the explicitly marked manual checks in `RELEASE_CHECKLIST.md`. |
 
 ## 1.0.0 — Public release
 

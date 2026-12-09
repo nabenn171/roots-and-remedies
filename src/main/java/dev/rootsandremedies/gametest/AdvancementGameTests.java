@@ -3,12 +3,19 @@ package dev.rootsandremedies.gametest;
 import dev.rootsandremedies.RootsAndRemedies;
 import dev.rootsandremedies.advancement.ModCriteria;
 import dev.rootsandremedies.advancement.PreparationActionTrigger;
+import dev.rootsandremedies.registry.ModItems;
 import java.util.Map;
 import java.util.stream.Collectors;
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -48,6 +55,45 @@ public final class AdvancementGameTests {
         helper.succeed();
     }
 
+    @GameTest(templateNamespace = "minecraft", template = "bastion/mobs/empty", timeoutTicks = 100)
+    public static void successfulGameplayPathsGrantOutcomeAdvancements(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+
+        player.setHealth(10.0F);
+        ModItems.CURE_ALL.get().finishUsingItem(
+                new ItemStack(ModItems.CURE_ALL.get()), helper.getLevel(), player);
+        assertComplete(helper, player, "field_medic");
+
+        Cow cow = helper.spawn(EntityType.COW, new BlockPos(2, 2, 2));
+        cow.setHealth(2.0F);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SHEPHERDS_SALVE.get()));
+        helper.assertTrue(ModItems.SHEPHERDS_SALVE.get().tryApply(player, cow, InteractionHand.MAIN_HAND),
+                "The successful animal-treatment path must apply");
+        assertComplete(helper, player, "mans_best_friend");
+
+        AdvancementHolder elements = advancement(helper, "against_the_elements");
+        ModItems.MOVEMENT_SALVE.get().finishUsingItem(
+                new ItemStack(ModItems.MOVEMENT_SALVE.get()), helper.getLevel(), player);
+        helper.assertTrue(!player.getAdvancements().getOrStartProgress(elements).isDone(),
+                "Against the Elements must retain incomplete cumulative criteria");
+        ModItems.EMBER_SALVE.get().finishUsingItem(
+                new ItemStack(ModItems.EMBER_SALVE.get()), helper.getLevel(), player);
+        ModItems.FROST_SALVE.get().finishUsingItem(
+                new ItemStack(ModItems.FROST_SALVE.get()), helper.getLevel(), player);
+        helper.assertTrue(player.getAdvancements().getOrStartProgress(elements).isDone(),
+                "All three successful salve paths must complete Against the Elements");
+
+        // The remaining criteria are event-gated; exercising the registered trigger verifies
+        // server-player dispatch while their event predicates remain covered by lifecycle tests.
+        ModCriteria.PREPARATION_ACTION.get().trigger(player, ModCriteria.DIVERS_TONIC_UNDERWATER);
+        ModCriteria.PREPARATION_ACTION.get().trigger(player, ModCriteria.FISHING_CATCH);
+        ModCriteria.PREPARATION_ACTION.get().trigger(player, ModCriteria.VENOM_PREVENTED);
+        assertComplete(helper, player, "below_the_surface");
+        assertComplete(helper, player, "gone_fishing");
+        assertComplete(helper, player, "natural_defenses");
+        helper.succeed();
+    }
+
     private static void assertActions(GameTestHelper helper, String path, Map<String, String> expected) {
         AdvancementHolder advancement = advancement(helper, path);
         Map<String, String> actual = advancement.value().criteria().entrySet().stream()
@@ -68,5 +114,13 @@ public final class AdvancementGameTests {
             throw new IllegalStateException("Missing advancement herbal_knowledge/" + path);
         }
         return advancement;
+    }
+
+    private static void assertComplete(
+            GameTestHelper helper, ServerPlayer player, String advancementPath
+    ) {
+        AdvancementHolder advancement = advancement(helper, advancementPath);
+        helper.assertTrue(player.getAdvancements().getOrStartProgress(advancement).isDone(),
+                advancementPath + " was not granted by its successful server-authoritative path");
     }
 }

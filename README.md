@@ -4,11 +4,11 @@
 
 Roots & Remedies is a Vanilla+ NeoForge mod for Minecraft 1.21.1. It will add grounded medicinal treatments, environmental protection, creature repellents, and animal care using existing vanilla ingredients.
 
-This repository is currently at development version `0.4.0`. All seventeen approved preparations have enhanced variants, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the reusable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a thirteen-advancement gameplay branch. All twelve visible custom remedy effects now use finalized owner artwork.
+This repository is currently at release-candidate version `0.9.0`. All seventeen approved preparations have enhanced variants, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the reusable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a thirteen-advancement gameplay branch. All twelve visible custom remedy effects use finalized owner artwork. Automated release-candidate checks pass; the outstanding hands-on and multiplayer requirements are tracked in `RELEASE_CHECKLIST.md` and must be completed before publication.
 
 ## Herbal Knowledge
 
-Each of the 17 preparations belongs to exactly one of eight manuscript disciplines through a centralized mapping intended for reuse by the future enhancement milestone. Manuscripts stack to 16, have no direct use behavior, and are obtained from specifically approved vanilla loot sources or rare trader offers. They are not craftable.
+Each of the 17 preparations belongs to exactly one of eight manuscript disciplines through the centralized mapping used by enhancement recipes. Manuscripts stack to 16, have no direct use behavior, and are obtained from specifically approved vanilla loot sources or rare trader offers. They are not craftable.
 
 One data-driven NeoForge global loot modifier adds at most one manuscript to approved chest loot while retaining ordinary loot. Shared-table outcomes are mutually exclusive. A successful 7% Wilds roll on the rare trail-ruins archaeology table replaces its ordinary reward. Probabilities and source mappings can be adjusted in `data/rootsandremedies/loot_modifiers/manuscript_loot.json` without changing Java.
 
@@ -76,6 +76,15 @@ Medicinal Wrap deducts its three-point reserve cost from saturation first. Vanil
 
 The Gradle build can provision a local Java 21 toolchain through the Foojay resolver when Java 21 is not already installed.
 
+## Installation requirements
+
+- Minecraft Java Edition 1.21.1.
+- NeoForge 21.1.267 or a later compatible 21.1.x build accepted by the declared dependency range.
+- Java 21.
+- No mandatory mod dependency beyond NeoForge; JEI is optional.
+
+The project owner must still supply any desired author, homepage, issue-tracker, source-code, and logo metadata before public distribution. The declared license remains `All Rights Reserved`; this audit does not make or change the owner's licensing decision.
+
 ## Common commands
 
 On Windows, run these from this directory:
@@ -109,5 +118,6 @@ Pack authors can replace the ordinary recipe and recipe-discovery JSON files, tu
 - `ROADMAP.md` records milestone status, investigations, known issues, and tests.
 - `AGENTS.md` contains permanent repository instructions for future Codex sessions.
 - `TEMPORARY_ASSETS.md` records asset provenance and any temporary development artwork.
+- `RELEASE_CHECKLIST.md` is the development-only release-candidate test and publication gate.
 
 All final item textures and branding assets remain owner-supplied. Publication to CurseForge or any other platform requires explicit authorization.
