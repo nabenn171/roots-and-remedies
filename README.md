@@ -4,7 +4,7 @@
 
 Roots & Remedies is a Vanilla+ NeoForge mod for Minecraft 1.21.1. It will add grounded medicinal treatments, environmental protection, creature repellents, and animal care using existing vanilla ingredients.
 
-This repository is currently at release-candidate version `0.9.0`. All seventeen approved preparations have enhanced variants, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the reusable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a thirteen-advancement gameplay branch. All twelve visible custom remedy effects use finalized owner artwork. Automated release-candidate checks pass; the outstanding hands-on and multiplayer requirements are tracked in `RELEASE_CHECKLIST.md` and must be completed before publication.
+This repository is currently at release-candidate version `0.9.1`. All seventeen approved preparations have enhanced variants, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the reusable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a thirteen-advancement gameplay branch. All twelve visible custom remedy effects use finalized owner artwork. Automated release-candidate checks pass; the outstanding hands-on and multiplayer requirements are tracked in `RELEASE_CHECKLIST.md` and must be completed before publication.
 
 ## Herbal Knowledge
 
@@ -29,6 +29,8 @@ The existing data-driven loot modifier also allows one rare, ordinary base prepa
 ## Preparation architecture
 
 `PreparationItem` owns the shared hold-to-apply lifecycle and performs completion-time server validation. Multi-dose containers and stackable single-use items specialize only the successful consumption step, ensuring interrupted or rejected applications leave inventory state unchanged. Single-use items return a replacement stack after successful Survival use so hand-slot synchronization follows the same safe replacement path used by the corrected multi-dose framework.
+
+Cure-all and Diver's Tonic use the same crafting-compatible contained-shapeless recipe serializer. Their honey bottle becomes the preparation's own vessel, so crafting suppresses that bottle's vanilla glass remainder while preserving unrelated remainders such as Cure-all's milk bucket. The preparation returns its one incorporated glass bottle only when consumed.
 
 Environmental salves share a one-second brush application, persistent-remedy replacement, stack-to-16 consumption, and bowl return. `ContainerReturnHelper` provides the same last-item replacement, larger-stack insertion, full-inventory drop, and Creative preservation rules to timed single-use and entity-targeted preparations. The shared multi-dose framework returns a glass bottle by default and lets Carrion Balm select its approved bowl without changing dose synchronization.
 

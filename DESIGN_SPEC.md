@@ -332,7 +332,7 @@ Movement Salve, Ember Salve, and Frost Salve are single-use preparations that st
 - Recipes unlock when a relevant ingredient is acquired.
 - Support the vanilla recipe book.
 - All recipes must appear correctly in JEI, while JEI remains optional at runtime.
-- Milk buckets and honey bottles return their appropriate empty crafting containers without duplication or loss.
+- Milk buckets return their appropriate empty crafting containers. Honey bottles return glass only when the output does not incorporate that bottle; Cure-all and Diver's Tonic suppress the crafting remainder and return their incorporated glass container through consumption instead.
 
 ## Tooltip standards
 
@@ -447,3 +447,7 @@ The release-candidate audit changes no approved gameplay value, recipe, loot pro
 The implementation inventory is 26 registered items (17 preparations, eight manuscripts, and the Herbalist's Guide), 13 mob effects (12 visible remedies plus the hidden healing scheduler), two persistent network-synchronized item components, two custom recipe serializers, one custom advancement trigger, one global loot modifier, 35 recipes, 39 advancements including recipe discovery, and six narrow mixins. No custom packet channel, global entity scan, custom menu, or mandatory external dependency exists.
 
 Automated persistence coverage includes item-component serialization, combined enhanced/partial-dose state, mob-effect serialization and vanilla lifecycle use, persistent per-creature retaliation data, and merchant markers/offers through their vanilla persistence mechanisms. Actual reconnect, dropped-item transfer, dimension change, two-player synchronization, and full-world shutdown/reload remain manual release requirements rather than inferred passes.
+
+## v0.9.1 Cure-all container conservation
+
+Cure-all uses the existing contained-shapeless serializer already used by Diver's Tonic. Crafting consumes the honey bottle into the three-dose preparation, returns only the milk bucket, and returns one glass bottle only after the final successful Survival dose. Medicinal Wrap intentionally retains the ordinary honey-bottle remainder because its output does not incorporate a bottle; Recovery Feed likewise retains its milk-bucket remainder. No ingredient, yield, dose, balance, artwork, enhancement, or consumption rule changes in 0.9.1.

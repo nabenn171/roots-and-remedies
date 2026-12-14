@@ -589,6 +589,27 @@ Conditional preparation chances produce these unconditional totals after manuscr
 | Security/package review | Passed | The 207,511-byte production JAR contains 296 entries, 35 recipes, 39 advancements, and 54 PNGs. All 126 JSON files parse, every packaged PNG matches its source byte-for-byte, and the archive contains no GameTests, JEI code, nested JARs, development scripts, credentials, or absolute local paths. SHA-256: `A18B1ACEEE508114F5C6CFEDEB50799A20793FA7040E50229FE298CAC71D0730`. |
 | Release readiness | Conditional | No known critical code defect remains, but public release is blocked on the explicitly marked manual checks in `RELEASE_CHECKLIST.md`. |
 
+## 0.9.1 — Cure-all container conservation
+
+- [x] Preserve the v0.9.0 audit baseline in local checkpoint `e66964d`.
+- [x] Identify vanilla honey-bottle crafting remainder handling as the source of the duplicate glass bottle.
+- [x] Reuse the existing `contained_shapeless` recipe serializer already validated by Diver's Tonic.
+- [x] Preserve the milk-bucket remainder and suppress only Cure-all's incorporated honey-bottle remainder.
+- [x] Add a real server crafting-menu regression covering ordinary pickup, shift-click, repeated refill, full inventory, both enhancement knowledge sources, all doses, final glass, and Creative behavior.
+- [x] Audit all other base recipes; Diver's Tonic already suppresses its incorporated bottle, while Medicinal Wrap and Recovery Feed legitimately return containers not incorporated into their outputs.
+- [x] Record the project owner's successful Survival crafting validation of the other sixteen base preparations.
+- [ ] Project owner: manually revalidate Cure-all's v0.9.1 crafting presentation and complete the unrelated release checklist.
+
+| Area | Result | Notes |
+|---|---|---|
+| Root cause | Fixed | Vanilla shapeless crafting returned the honey bottle's glass immediately even though Cure-all later returned the same logical vessel after dose three. |
+| Container lifecycle | Passed automated menu test | Crafting produces one full Cure-all plus one bucket and no glass; Survival use transitions 3→2→1→one glass. Full-inventory pickup and failed shift-click conserve inputs. |
+| Enhancement and Creative | Passed | Manuscript and Guide are each preserved exactly once; enhanced Cure-all returns one final bottle; Creative consumes no dose and produces no bottle. |
+| Other recipes | No equivalent defect found | Diver's Tonic already uses the contained serializer. Medicinal Wrap's glass and Recovery Feed's bucket are legitimate because those outputs do not incorporate the input container. |
+| Regression suite | Passed | All 15 required NeoForge GameTests pass, including the new real crafting-menu lifecycle test and all 14 retained regressions. |
+| Client/server compatibility | Passed startup validation | The v0.9.1 client loaded with JEI 19.69.0.456 and no recipe/client error. The no-JEI dedicated server loaded all 1,326 recipes and reached `Done`; final recipe-panel and recipe-book interaction remain manual. |
+| Clean build/package | Passed | Java 21 `clean build` produced the 207,514-byte `rootsandremedies-0.9.1.jar`. Metadata and the packaged Cure-all recipe report 0.9.1 and `contained_shapeless`; GameTests, JEI code, nested JARs, and artwork changes are absent. SHA-256: `0DED73FB9B329DF0A0EE26B51A563C27E7243F632A0FB49C147BB956DB217402`. |
+
 ## 1.0.0 — Public release
 
 - [ ] Final build.

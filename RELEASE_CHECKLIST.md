@@ -1,4 +1,4 @@
-# Roots & Remedies v0.9.0 release checklist
+# Roots & Remedies v0.9.1 release checklist
 
 This file is development-only. It is the publication gate for Roots & Remedies and must not be interpreted as permission to upload or publish the mod.
 
@@ -11,18 +11,19 @@ This file is development-only. It is the publication gate for Roots & Remedies a
 
 ## Current release assessment
 
-- **PASSED:** Java 21 compilation, 14 required NeoForge GameTests, resource parsing, production packaging audit, JEI-enabled startup, no-JEI startup, and dedicated-server startup.
+- **PASSED:** Java 21 compilation, 15 required NeoForge GameTests, resource parsing, production packaging audit, JEI-enabled startup, no-JEI startup, and dedicated-server startup.
 - **PASSED:** All finalized owner artwork remains byte-for-byte unchanged from the v0.4.0 checkpoint.
 - **FAILED:** None currently known.
 - **UNTESTED — RELEASE BLOCKING:** Complete single-player Survival matrix, actual vanilla recipe-book crafting matrix, two-real-player dedicated-server matrix, clean end-user installation of the production JAR, and representative modpack compatibility.
 - **NON-BLOCKING LIMITATION:** JEI does not enumerate enhanced component states as separate ingredient-list entries without a JEI-specific subtype plugin. Recipe outputs display correctly and JEI remains optional.
-- **AUDITED CANDIDATE:** `rootsandremedies-0.9.0.jar`, 207,511 bytes, SHA-256 `A18B1ACEEE508114F5C6CFEDEB50799A20793FA7040E50229FE298CAC71D0730`.
+- **v0.9.1 FIX VERIFIED:** Actual server crafting-menu tests confirm Cure-all returns one bucket and no glass while crafting, then one glass bottle after its final dose.
+- **AUDITED CANDIDATE:** `rootsandremedies-0.9.1.jar`, 207,514 bytes, SHA-256 `0DED73FB9B329DF0A0EE26B51A563C27E7243F632A0FB49C147BB956DB217402`.
 
 ## 1. Clean installation and packaging
 
 - [x] **PASSED:** Build with Java 21 and NeoForge 21.1.267.
 - [x] **PASSED:** Production JAR excludes GameTests, JEI classes, artwork-generation files, debug utilities, credentials, absolute local paths, and bundled dependency JARs.
-- [x] **PASSED:** Metadata declares Minecraft 1.21.1, required NeoForge, side `BOTH`, JavaFML, version 0.9.0, and `All Rights Reserved`.
+- [x] **PASSED:** Metadata declares Minecraft 1.21.1, required NeoForge, side `BOTH`, JavaFML, version 0.9.1, and `All Rights Reserved`.
 - [ ] **UNTESTED — RELEASE BLOCKING:** Install only NeoForge and the production JAR into a fresh Minecraft instance; reach the title screen, create a world, join it, exit, and reopen it.
 - [ ] **UNTESTED:** Repeat the clean installation with JEI 19.69.0.456 present.
 - [ ] **OWNER DECISION:** Supply author name, homepage, source/issue links, and logo metadata if desired. Do not invent these values.
@@ -52,7 +53,8 @@ Perform each test with the base and enhanced variant where applicable. Repeat ma
 
 ## 3. Crafting and exploit matrix
 
-- [ ] **UNTESTED — RELEASE BLOCKING:** Craft all 17 base recipes through a real crafting table; verify ingredients, yields, full doses, bucket/bottle remainders, and recipe discovery.
+- [x] **PASSED — OWNER MANUAL TEST:** The project owner crafted the other sixteen base preparations in Survival during v0.9.0 validation and reported that all passed.
+- [ ] **UNTESTED — RELEASE BLOCKING:** Manually revalidate Cure-all in v0.9.1 through a real client crafting table: ordinary pickup, shift-click, repeated refill, full inventory, recipe discovery, one bucket during crafting, no crafting glass, and one glass after dose three.
 - [ ] **UNTESTED — RELEASE BLOCKING:** Craft all 17 enhancement recipes with the matching manuscript and all 17 with the Herbalist's Guide.
 - [ ] **UNTESTED:** Repeat enhancement crafting with stacked manuscripts, the Guide, shift-click, a full inventory, and multiplayer latency.
 - [ ] **UNTESTED:** Confirm exactly one reusable knowledge item returns per craft with no duplication or loss.
