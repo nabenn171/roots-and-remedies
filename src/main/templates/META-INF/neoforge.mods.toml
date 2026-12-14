@@ -10,9 +10,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 description='''
-A little knowledge goes a long way.
-
-Practical survival preparations made from overlooked vanilla resources.
+A Vanilla+ survival expansion introducing herbal remedies, protective salves, and discoverable herbal knowledge. Crafted entirely from vanilla ingredients, Roots & Remedies rewards preparation, exploration, and resourcefulness while complementing Minecraft's existing survival and brewing mechanics.
 '''
 
 [[dependencies.${mod_id}]]

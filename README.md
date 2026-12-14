@@ -2,9 +2,9 @@
 
 > A little knowledge goes a long way.
 
-Roots & Remedies is a Vanilla+ NeoForge mod for Minecraft 1.21.1. It will add grounded medicinal treatments, environmental protection, creature repellents, and animal care using existing vanilla ingredients.
+Roots & Remedies is a Vanilla+ NeoForge mod for Minecraft 1.21.1. It adds grounded medicinal treatments, environmental protection, creature repellents, animal care, and discoverable herbal knowledge using existing vanilla ingredients.
 
-This repository is currently at release-candidate version `0.9.1`. All seventeen approved preparations have enhanced variants, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the reusable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a thirteen-advancement gameplay branch. All twelve visible custom remedy effects use finalized owner artwork. Automated release-candidate checks pass; the outstanding hands-on and multiplayer requirements are tracked in `RELEASE_CHECKLIST.md` and must be completed before publication.
+This repository contains the `1.0.0` production release. All seventeen approved preparations have enhanced variants, alongside the Herbal Knowledge collection system: eight discoverable manuscripts, the reusable Herbalist's Guide, structure and archaeology acquisition, librarian and wandering-trader offers, and a thirteen-advancement gameplay branch. All twelve visible custom remedy effects use finalized owner artwork. The project owner has manually validated crafting, preparation effects, JEI compatibility, and the Cure-all container-conservation correction. Remaining unverified edge cases, including live two-client multiplayer, are recorded accurately in `RELEASE_CHECKLIST.md`.
 
 ## Herbal Knowledge
 
@@ -121,5 +121,6 @@ Pack authors can replace the ordinary recipe and recipe-discovery JSON files, tu
 - `AGENTS.md` contains permanent repository instructions for future Codex sessions.
 - `TEMPORARY_ASSETS.md` records asset provenance and any temporary development artwork.
 - `RELEASE_CHECKLIST.md` is the development-only release-candidate test and publication gate.
+- `CHANGELOG.md` contains public-facing release notes.
 
 All final item textures and branding assets remain owner-supplied. Publication to CurseForge or any other platform requires explicit authorization.

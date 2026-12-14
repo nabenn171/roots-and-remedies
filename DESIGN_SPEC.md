@@ -451,3 +451,9 @@ Automated persistence coverage includes item-component serialization, combined e
 ## v0.9.1 Cure-all container conservation
 
 Cure-all uses the existing contained-shapeless serializer already used by Diver's Tonic. Crafting consumes the honey bottle into the three-dose preparation, returns only the milk bucket, and returns one glass bottle only after the final successful Survival dose. Medicinal Wrap intentionally retains the ordinary honey-bottle remainder because its output does not incorporate a bottle; Recovery Feed likewise retains its milk-bucket remainder. No ingredient, yield, dose, balance, artwork, enhancement, or consumption rule changes in 0.9.1.
+
+## v1.0.0 production release
+
+Version 1.0.0 promotes the approved release-candidate implementation without changing gameplay mechanics, balance, recipes, loot probabilities, merchant trades, progression, or artwork. It retains Minecraft 1.21.1, NeoForge 21.1.267 compatibility, and Java 21. JEI remains optional, and the production mod has no mandatory dependency beyond NeoForge and Minecraft.
+
+The public metadata uses the project name `Roots & Remedies`, mod ID `rootsandremedies`, and `All Rights Reserved` license. No approved author, homepage, issue tracker, source URL, or logo metadata existed in the project, so none is invented for this release. Final validation results and all unverified hands-on checks are recorded in `RELEASE_CHECKLIST.md`.

@@ -612,12 +612,26 @@ Conditional preparation chances produce these unconditional totals after manuscr
 
 ## 1.0.0 — Public release
 
-- [ ] Final build.
-- [ ] CurseForge description.
-- [ ] Promotional assets.
-- [ ] Changelog.
-- [ ] Packaging.
-- [ ] Publication only after explicit authorization.
+- [x] Preserve the complete v0.9.1 working state in local checkpoint `9c89612` before release edits.
+- [x] Promote project metadata and the artifact version to 1.0.0 without altering approved mechanics, balance, recipes, loot, trades, or artwork.
+- [x] Confirm the Cure-all contained-shapeless correction remains present: crafting returns the milk bucket but not the incorporated honey-bottle glass, and the final dose returns one glass bottle.
+- [x] Record the project owner's manual validation of crafting, preparation effects, JEI compatibility, and the Cure-all correction.
+- [x] Add the initial public-facing `CHANGELOG.md`.
+- [x] Complete and record the final Java 21 GameTest, clean-build, startup, and production-package audit.
+- [ ] Publication only after explicit authorization; no upload is part of release preparation.
+
+Live two-client multiplayer, clean end-user installation, representative modpack compatibility, and the exhaustive edge-case matrix remain explicitly unverified rather than represented as passed.
+
+### Final validation performed on 2026-12-14
+
+- All 15 required NeoForge GameTests passed, including the real crafting-menu Cure-all glass-bottle conservation lifecycle.
+- A clean Java 21 build completed successfully with Minecraft 1.21.1 and NeoForge 21.1.267.
+- The no-JEI client loaded version 1.0.0, reloaded the Roots & Remedies resource pack, and built all texture atlases without a mod or asset loading error.
+- The no-JEI dedicated server loaded 1,326 recipes and 1,439 advancements and reached `Done` without client-only loading failure.
+- The 207,605-byte production JAR contains 296 entries, 35 recipes, 39 advancements, 42 item models, six tags, one loot modifier, and 54 PNGs. All 126 JSON files parse successfully, and every packaged PNG matches its source byte-for-byte.
+- The archive contains no GameTests, JEI classes, nested JARs, development scripts, temporary artwork, debug utilities, credentials, personal information, or absolute local paths.
+- Metadata declares version 1.0.0, `All Rights Reserved`, required NeoForge and Minecraft dependencies only, and side `BOTH`. No approved author/contact metadata existed, so none was invented.
+- Production SHA-256: `B01B05AE6E5FBE9D258FB906A43C8E9E0ADE4EDC090A225E28310FD32408A455`.
 
 ## Required technical investigations
 
